@@ -14,6 +14,10 @@ To verify a deployment against the local release, run this command from the repo
 node test/verify.mjs https://shoyokage.github.io/infinite-canvas/
 ```
 
+## Visitor analytics
+
+The hosted build loads GoatCounter once when someone opens the portfolio on GitHub Pages. The room iframe, project navigation and game actions add no extra pageviews. Local previews and offline copies skip analytics. Keep dashboard sharing and the public visitor counter disabled in GoatCounter. The repository contains only the public collection address.
+
 ## Where to look
 
 Each case study opens on the artwork or trailer. Swipe or use the arrows to browse, tap an image to enlarge it, or use the grid button to see thumbnails. The miniature **Back to room** illustration returns directly to the 3D room. The header arrow returns to the current project collection.

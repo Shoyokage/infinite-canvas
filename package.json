@@ -7,7 +7,7 @@
     "build": "node build.mjs docs --hosted",
     "offline": "node build.mjs offline",
     "verify": "node test/verify.mjs",
-    "test": "npm run verify && node test/score.cjs && node test/release.cjs"
+    "test": "npm run verify && node test/visits.mjs && node test/score.cjs && node test/release.cjs"
   },
   "devDependencies": {
     "@tabler/icons": "3.60.0",

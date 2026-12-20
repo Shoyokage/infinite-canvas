@@ -25,7 +25,9 @@ if(!hosted){
 }
 buildBoard(dir,assets)
 const mark=read(assets+'/mark.svg').trim()
+const visits=hosted?'<script>'+read('src/visits.js')+'</script>\n':''
 const brand=source=>source
+ .replace('</body>',()=>visits+'</body>')
  .replace('<!--IC_MARK-->',mark)
  .replace('<!--THEME-->',read('src/theme.html'))
  .replace('</title>',()=>'</title>\n<script>'+read('src/theme.js')+'</script>')
