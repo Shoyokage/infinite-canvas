@@ -1,0 +1,101 @@
+<div id="print-tools" hidden>
+  <span aria-live="polite" aria-atomic="true"><small></small><strong></strong></span>
+  <a class="paper" download>@icon(download) <span>Save PNG</span></a>
+</div>
+<aside id="desk" hidden aria-label="Desk projects">
+  <div class="window-title">
+    @icon(folder-open)<strong>Selected work</strong>
+    <i aria-hidden="true"></i>
+    <button id="minimize" aria-label="Minimize projects" title="Minimize projects">@icon(minus)</button>
+  </div>
+  <div id="files"></div>
+  <template id="profile-card">
+    <article class="profile" tabindex="-1">
+      <div class="portrait-row">
+        <img src="media/saahieel.png" width="400" height="400" alt="Saahieel Gaikwad">
+        <div><h2>Saahieel<br>Gaikwad</h2><span>Interaction designer<br>Pune, India</span></div>
+      </div>
+      <p>I wanted to step inside a drawing. I modelled this room and all four versions of me in 3D, then built a custom rendering system in Blender to give each shape an ink outline.</p>
+      <p>I also design brands and interfaces. Right now I’m building <button data-go="desk/silk">Silk</button>, a visual research tool for designers, and <button data-go="tv/port-09">Port 09</button>, a game set in a spaceport.</p>
+      <div class="contact">
+        <a href="mailto:saahieelg3@gmail.com">@icon(mail) Email</a>
+        <a href="https://www.linkedin.com/in/saahieel-gaikwad-4b4b36240/" target="_blank" rel="noopener noreferrer">@icon(brand-linkedin) LinkedIn</a>
+        <a href="https://www.instagram.com/_.netrom._/" target="_blank" rel="noopener noreferrer" title="@_.netrom._">@icon(brand-instagram) Instagram</a>
+      </div>
+    </article>
+  </template>
+  <template id="tv-card">
+    <article class="tv-card">
+      <button class="preview" data-project="port-09" aria-label="Watch Port 09 trailer, 30 seconds">
+        <video muted playsinline loop preload="none" poster="media/port-01-Harbour-thumb.webp" aria-hidden="true"></video>
+        <span class="tv-label">PORT <b>09</b></span>
+        <span class="runtime">00:30</span>
+      </button>
+      <div class="broadcast">
+        <button class="watch">@icon(player-play) Watch trailer</button>
+        <span class="dev-status">@icon(device-gamepad-2) In development</span>
+      </div>
+    </article>
+  </template>
+  <template id="project-card">
+    <button>
+      <span class="feature-label"><strong></strong><span></span></span>
+      <span class="open-file">@icon(arrow-up-right)</span>
+    </button>
+  </template>
+</aside>
+<button id="restore" class="paper" hidden>@icon(folder-open) Selected work</button>
+<section id="case" aria-labelledby="case-name" hidden>
+ <div class="study">
+  <div class="scope"><span id="edition"></span><span id="service"></span><span id="year"></span></div>
+  <div class="billboard">
+    <div class="bill-art" aria-hidden="true"></div>
+    <div class="project-title"><h1 id="case-name" tabindex="-1"></h1>
+      <button id="mascot" hidden aria-label="Play the Silk animation" title="Play the Silk animation"><canvas width="896" height="896"></canvas></button>
+    </div>
+    <p id="credits" hidden></p>
+    <p id="deck"></p>
+    <div class="study-actions">
+      <a class="behance" target="_blank" rel="noopener noreferrer">View on Behance @icon(arrow-up-right)</a>
+      <button class="open-board">Try the canvas @icon(arrow-up-right)</button>
+      <span class="dev-status" hidden>@icon(device-gamepad-2) In development</span>
+      <button class="read-more"><span>How it works</span> @icon(arrow-down)</button>
+    </div>
+  </div>
+  <section id="films" hidden aria-label="Project films" tabindex="-1"></section>
+  <section class="overview">
+    <h2 id="statement" tabindex="-1"></h2>
+    <div class="written"><p id="intro"></p><p id="story"></p><a id="reference-credit" hidden href="https://dribbble.com/shots/20997910-Conceptual-editorial-spot-illustration-Credit-card-debts" target="_blank" rel="noopener noreferrer">Credit card debts by Elly Walton ↗</a></div>
+  </section>
+  <section class="gallery" aria-label="Project gallery">
+    <button class="display" id="expand" aria-label="View artwork full screen">
+      <span>@icon(arrows-maximize)</span>
+    </button>
+    <div class="strip">
+      <div class="legend" aria-live="polite" aria-atomic="true"><span class="count"></span><strong></strong></div>
+      <button class="previous" aria-label="Previous image">@icon(arrow-left)</button>
+      <button class="next" aria-label="Next image">@icon(arrow-right)</button>
+    </div>
+    <div class="thumbs" role="group" aria-label="Choose artwork"></div>
+  </section>
+ </div>
+ <section id="spreads" hidden aria-label="Brand applications"></section>
+ <section id="breakdown" hidden aria-label="How it works" tabindex="-1"></section>
+ <div class="end-case">
+    <button id="all-projects">@icon(arrow-left) All projects</button>
+    <button id="next-project">Next project <strong></strong> @icon(arrow-right)</button>
+ </div>
+</section>
+<dialog id="viewer" aria-label="Full screen artwork">
+  <div class="display"></div>
+  <button class="close-art" aria-label="Close full screen">@icon(x)</button>
+  <div class="strip">
+    <div class="legend" aria-live="polite" aria-atomic="true"><span class="count"></span><strong></strong></div>
+    <button class="previous" aria-label="Previous image">@icon(arrow-left)</button>
+    <button class="next" aria-label="Next image">@icon(arrow-right)</button>
+  </div>
+</dialog>
+<dialog id="board" aria-label="Silk sample canvas">
+  <div class="demo-title"><strong>Silk</strong> <select id="board-choice" aria-label="Sample board"><option value="silk/board.html">Editorial illustration</option><option value="silk/radio.html">Midnight Radio</option></select><button id="exit-board">@icon(x) Close demo</button></div>
+  <template id="demo-frame"><iframe title="Explore the Silk sample board" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></template>
+</dialog>

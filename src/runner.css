@@ -1,0 +1,55 @@
+/* The arcade takes the title's place so the room ticket stays live. */
+.gaming .title-area{margin-bottom:0}
+.gaming h1{position:absolute;top:0;visibility:hidden}
+.gaming .intro p{display:none}
+.gaming .handheld{transform:rotate(-5deg)}
+.arcade{
+ --black:#201a23;--sheet:#fff6e4;--hot:#ff4126;--gold:#ffd73a;
+ position:relative;z-index:1;background:var(--black);color:var(--sheet);border:3px solid var(--black);
+ border-radius:10px;box-shadow:0 0 0 2px var(--sheet),-5px 6px 0 1px var(--hot);
+ overflow:hidden;container-type:inline-size;isolation:isolate;
+}
+.hud,.controls{display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.hud{padding-left:3%;gap:3%;font-size:clamp(13px,3.1cqw,27px);font-weight:800;letter-spacing:-.035em}
+.hud button{width:clamp(39px,8cqw,60px);aspect-ratio:1;display:grid;place-items:center;flex:none}
+.hud button svg{width:1.24em;height:1.24em;stroke-width:2.7}
+.hud button:focus-visible,.playfield:focus-visible{outline:3px dashed var(--gold);outline-offset:-4px}
+.hud button:hover:not(:disabled){color:var(--gold)}
+.hud .stop{margin-left:-3%}
+.hud button:disabled{opacity:.38;cursor:default}
+.pause svg:last-child,[data-state="paused"] .pause svg:first-child{display:none}
+[data-state="paused"] .pause svg:last-child{display:block}
+.points,.record b{font:900 1em/1 ui-monospace,monospace;letter-spacing:.01em}
+.points{color:var(--gold)}
+.record{margin-left:auto;font-size:.85em;white-space:nowrap}
+.record b{font-size:1.15em;margin-left:.24em}
+.lives{display:flex;gap:.15em}
+.lives i{width:1em;height:.88em;background:var(--hot);clip-path:polygon(0 14%,14% 14%,14% 0,42% 0,42% 14%,58% 14%,58% 0,86% 0,86% 14%,100% 14%,100% 56%,86% 56%,86% 70%,72% 70%,72% 84%,58% 84%,58% 100%,42% 100%,42% 84%,28% 84%,28% 70%,14% 70%,14% 56%,0 56%)}
+.lives i.empty{background:#614a55}
+.playfield{display:block;position:relative;touch-action:manipulation;width:100%;user-select:none;-webkit-user-select:none;overflow:hidden}
+.playfield:active{scale:1}
+.playfield canvas{width:100%;height:auto;image-rendering:pixelated}
+.splash{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;pointer-events:none}
+.splash .rush{margin-top:4%;width:69%;height:auto}
+.prompt{display:flex;align-items:center;gap:.5em;margin-top:2.5%;padding:.46em 1.25em;background:var(--sheet);color:var(--black);border:clamp(1.7px,.45cqw,4px) solid;border-radius:.27em;box-shadow:-.13em .16em var(--black);font-weight:900;letter-spacing:-.03em;font-size:clamp(13px,3.65cqw,32px);line-height:1.1}
+.prompt:before{content:'';border-left:.63em solid var(--hot);border-block:.39em solid transparent}
+.playfield:hover .prompt{background:var(--gold)}
+[data-state="ready"] .result,[data-state="running"] .splash,.arcade:not([data-state="ready"]) .rush{display:none}
+.arcade:is([data-state="paused"],[data-state="lost"]) .splash{justify-content:center;background:rgba(24,18,33,.63)}
+.result{font:1000 7cqw/1 Text,sans-serif;letter-spacing:-.06em;text-transform:uppercase;text-shadow:-.06em .06em var(--hot)}
+.controls{background:var(--sheet);color:var(--black);justify-content:space-between;gap:3%;font-size:clamp(11px,2.65cqw,21px);font-weight:700;line-height:1.15;letter-spacing:-.025em;min-height:clamp(36px,7.75cqw,62px);padding:.45em 3%}
+.slam{display:none;background:var(--black);color:var(--sheet);padding:.5em .9em;min-height:2.3em;border-radius:.36em;font-weight:800;white-space:nowrap}
+[data-state=running] .slam{display:inline-flex;align-items:center;justify-content:center}
+.slam:active,.slam:hover{color:var(--gold)}
+[data-state=running] .controls #how{flex:1}
+.power{display:flex;align-items:stretch;gap:2px;height:1em;transform:skew(-10deg);flex:none}
+.power:before{content:'';background:var(--hot);clip-path:polygon(36% 0,96% 0,63% 39%,100% 39%,16% 100%,33% 55%,0 55%);width:.92em;height:1.34em;align-self:center;margin-right:.22em}
+.power i{width:.54em;background:#d6cbbb}
+.power .lit{background:#153dee}
+.power.boost i{background:var(--hot)}
+@media(min-width:600px) and (max-aspect-ratio:6/5){.gaming .intro{padding-top:103px}}
+@media(max-width:599px){.gaming .intro{width:90vw;padding-top:92px}.gaming .pass{margin-left:3vw}}
+@media(max-height:500px) and (orientation:landscape){
+ .gaming .intro{padding:65px 0 20px}
+ .gaming .hud button{width:33px}
+}

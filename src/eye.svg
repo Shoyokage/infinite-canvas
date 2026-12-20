@@ -1,0 +1,19 @@
+<svg aria-hidden="true" viewBox="0 0 144 92" class="eye">
+ <defs><clipPath id="lid"><path d="M9 51Q70 -9 135 48Q76 107 9 51Z"/></clipPath></defs>
+ <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="4" stroke-linecap="round">
+  <path d="M16 38L6 30M32 29L21 14M51 22L46 8M72 20L71 3M92 21L97 8M110 28L121 13M127 37L140 26"/>
+  <g class="blink">
+   <path d="M9 51Q70 -9 135 48Q76 107 9 51Z" fill="var(--paper)" stroke-width="5"/>
+   <g clip-path="url(#lid)">
+    <g class="pupil">
+     <circle cx="71" cy="47" r="26" fill="currentColor" stroke-width="2"/>
+     <circle cx="71" cy="47" r="21" stroke="var(--paper)" stroke-dasharray="1 4" stroke-width="6" stroke-linecap="butt"/>
+     <circle cx="71" cy="47" r="16" fill="#1c1717" stroke="none"/>
+     <circle cx="78" cy="41" r="5.5" fill="#fff9ef" stroke="none"/>
+    </g>
+   </g>
+   <path d="M7 52Q69 -20 137 49Q74 -5 7 52Z" fill="currentColor" stroke-width="3"/>
+   <path d="M30 71L25 77M49 78L46 85M69 81L69 88M88 78L91 86M107 72L112 78"/>
+  </g>
+ </g>
+</svg>

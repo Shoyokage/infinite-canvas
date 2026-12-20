@@ -1,0 +1,79 @@
+/* The phone opens a contact card. Its shortcuts share the normal project history. */
+.profile{padding:5cqw;font-size:clamp(14px,3.72cqw,20px);line-height:1.38;text-wrap:pretty}
+.portrait-row{display:flex;align-items:center;gap:5cqw}
+.portrait-row img{display:block;width:36%;height:auto;border-radius:4px;border:1.5px solid var(--coal)}
+.portrait-row h2{letter-spacing:-.073em;line-height:.88;font-weight:950;font-size:10cqw;margin:0 0 .2em;color:var(--blue)}
+.portrait-row span{display:block;line-height:1.18;letter-spacing:-.035em;font-weight:650}
+.profile p{margin:3.6cqw 0}
+#files .profile button{display:inline;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:.13em;font:inherit;font-weight:800}
+.dev-status{cursor:default;white-space:nowrap}
+.contact,.broadcast{display:flex;gap:2.3cqw}
+.contact a,.broadcast button,.broadcast .dev-status,#case .dev-status{display:flex;flex:1;justify-content:center;align-items:center;gap:.46em;min-height:44px;padding:.78em .2em;color:var(--paper);background:var(--coal);text-decoration:none;border-radius:6px;font-weight:750;line-height:1.12;font-size:clamp(13px,3.4cqw,18px)}
+.contact svg,.broadcast svg,#case .dev-status svg{width:1.24em;height:1.24em}
+.contact a+a{color:var(--coal);background:transparent;border:1.5px solid}
+.contact{display:grid;grid-template-columns:.8fr 1fr 1.14fr;gap:1.9cqw}
+.contact a{gap:.35em;font-size:clamp(12px,3.4cqw,18px);min-width:0}
+@container (max-width:310px){
+ .contact a{flex-direction:column;gap:.1em;font-size:12px}
+ .contact a svg{width:17px;height:17px}
+}
+#desk[data-channel=phone] #files{max-height:min(65dvh,800px)}
+#desk[data-channel=tv] .window-title{background:#19191d;color:#fff5ed}
+#desk[data-channel=tv] .window-title i{background:repeating-linear-gradient(-60deg,#ff6838 0 4px,transparent 4px 9px)}
+#desk[data-channel=tv] .window-title strong{font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.tv-card{padding:2.5cqw;background:#141418;color:#fff6e8}
+.preview{display:block;width:100%;overflow:hidden;padding:0;position:relative;isolation:isolate;aspect-ratio:16/8.4;background:#111;color:#fff}
+.preview:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#04040caa),repeating-linear-gradient(transparent 0 3px,#0002 3px 4px);pointer-events:none}
+.preview video{display:block;width:100%;height:100%;object-fit:cover;transition:scale .4s var(--ease-out)}
+.tv-label,.runtime{position:absolute;z-index:1;bottom:3.6cqw}
+.tv-label{left:3cqw;font-size:12cqw;font-weight:950;letter-spacing:-.09em;line-height:.83}
+.tv-label b{color:#ff693a}
+.runtime{right:3cqw;font:700 clamp(12px,3.1cqw,17px)/1.2 ui-monospace,monospace}
+.broadcast{padding-top:2.5cqw}
+.broadcast button{background:#fff6e8;color:#171618}
+.broadcast .dev-status,#case .dev-status{background:#ff693a;color:#100f13}
+#case .dev-status{display:inline-flex;flex:none;padding:.85em 1.25em;font-size:clamp(14px,1.23vw,21px);border-radius:2px}
+#case[data-slug="port-09"] .billboard{background:none;min-height:0;height:auto;aspect-ratio:auto;padding:1.2vw 0 2.1vw;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em;margin:0}
+#case[data-slug="port-09"] :is(.bill-art,#deck,.read-more){display:none}
+#case[data-slug="port-09"] :is(.project-title,.study-actions){width:auto;height:auto;margin:0}
+#case[data-slug="port-09"] #case-name{color:var(--coal);text-shadow:none;letter-spacing:-.085em;font-size:clamp(38px,7.8cqw,132px)}
+#case[data-slug="port-09"] #films figure{width:100%;background:#08090b}
+#case[data-slug="port-09"] #films video{aspect-ratio:16/7;max-height:67dvh}
+#case[data-slug="port-09"] figcaption{background:var(--paper);padding-top:.9em;margin:0}
+#case[data-slug="port-09"] #expand{aspect-ratio:16/9}
+@media(hover:hover){
+ .contact a:hover,.broadcast button:hover{background:#153deb;color:white}
+ .preview:hover video{scale:1.05}
+}
+@media(max-width:739px),(orientation:portrait){
+ #desk[data-channel=phone] #files{max-height:44dvh}
+ .profile{padding:4cqw;font-size:clamp(14px,3.55cqw,17px)}
+ .profile p{margin:2.5cqw 0}
+ .portrait-row img{width:27%}
+ .portrait-row h2{font-size:8.6cqw}
+ .portrait-row span{font-size:.93em}
+ #case[data-slug="port-09"] .billboard{gap:8px;padding:2vw 0 5vw}
+ #case[data-slug="port-09"] #case-name{font-size:12cqw}
+ #case[data-slug="port-09"] .dev-status{font-size:clamp(12px,3.6vw,14px);padding-inline:.8em}
+ #case[data-slug="port-09"] #films figcaption{font-size:14px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #desk:is([data-channel=phone],[data-channel=tv]) #files{max-height:calc(100dvh - 163px)}
+}
+@media(prefers-reduced-motion:reduce){.preview video{transition:none}}
+@media(max-height:700px) and (orientation:portrait){
+ .projects-open .zoom{bottom:calc(var(--desk-height) + 90px);flex-direction:row;padding:2px}
+ #desk[data-channel=phone] #files{max-height:46dvh}
+ .profile{padding:3cqw;font-size:13px;line-height:1.26}
+ .profile p{margin:2cqw 0}
+ .profile .portrait-row img{width:23%}
+ .profile .portrait-row h2{font-size:7cqw}
+ .profile .contact a{min-height:38px;padding:.3em .1em}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .profile{padding:3cqw;font-size:13px;line-height:1.2}
+ .profile p{margin:1.8cqw 0}
+ .profile .portrait-row img{width:21%}
+ .profile .portrait-row h2{font-size:7cqw}
+ .profile .contact a{min-height:34px;padding:.35em .08em}
+}

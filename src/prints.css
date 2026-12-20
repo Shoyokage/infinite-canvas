@@ -1,0 +1,31 @@
+/* Keep all colour and texture in the original renders. */
+body.print:not(.fallback)::after{display:none}
+body.print:not(.fallback) #image{top:clamp(90px,6.5vw,106px);bottom:max(96px,env(safe-area-inset-bottom) + 74px);inset-inline:var(--gap);background:none}
+body.print:not(.fallback) #image img{box-shadow:none;touch-action:pan-y pinch-zoom}
+body.print:not(.fallback) footer{justify-content:center}
+#print-tools{position:absolute;inset:auto var(--gap) max(23px,env(safe-area-inset-bottom));height:55px;z-index:5;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-family:CanvasText,Arial,sans-serif}
+#print-tools small{display:block;opacity:.75;letter-spacing:.015em;font:600 12px/1.55 ui-monospace,monospace}
+#print-tools strong{font-size:clamp(17px,1.35vw,25px);font-weight:790;letter-spacing:-.035em}
+#print-tools a{pointer-events:auto;display:flex;align-items:center;gap:7px;padding:0 17px;height:42px;font-weight:710;color:inherit;text-decoration:none}
+#print-tools a:hover,#print-tools a:focus-visible{color:var(--blue)}
+.print:not(.fallback) [data-id="1"]:after{display:none}
+@media(max-width:1030px),(orientation:portrait){
+ #print-tools{inset-inline:5%;bottom:max(101px,env(safe-area-inset-bottom) + 83px);height:46px}
+ body.print:not(.fallback) #image{top:78px;bottom:max(159px,env(safe-area-inset-bottom) + 140px);inset-inline:0}
+ #print-tools a{font-size:13px;padding-inline:13px}
+}
+@media(max-width:565px){
+ .print #brand .letters{display:none}
+ .print header{align-items:center}
+ #print-tools{inset-inline:var(--gap)}
+}
+@media(max-width:375px){#print-tools a{font-size:12px;padding-inline:10px}}
+@media(max-height:570px) and (orientation:landscape){
+ .print #brand .letters{display:none}
+ .print header{align-items:center}
+ body.print:not(.fallback) #image{top:56px;bottom:62px}
+ #print-tools{height:auto;bottom:50%;right:12px;left:auto;transform:translateY(50%)}
+ #print-tools>span,#print-tools a span{display:none}
+ #print-tools a{padding:0;width:42px;justify-content:center}
+ body.print:not(.fallback) nav button{padding-inline:clamp(5px,1.3vw,12px)}
+}

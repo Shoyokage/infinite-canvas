@@ -1,0 +1,20 @@
+<svg aria-hidden="true" viewBox="0 0 164 164" class="record">
+ <circle cx="82" cy="82" r="81" fill="#fffcf0"/>
+ <g class="spin">
+  <circle cx="82" cy="82" r="75" fill="#1f191a"/>
+  <g fill="none" stroke="#faf2e1" stroke-width="1.1" opacity=".83">
+    <circle cx="82" cy="82" r="71" stroke-dasharray="26 3 12 56 70 90 4 4 5 12 7 62 42 102"/>
+    <circle cx="82" cy="82" r="67" stroke-dasharray="7 12 6 43 24 22 45 62 38 62"/>
+    <circle cx="82" cy="82" r="63" stroke-dasharray="11 3 17 75 57 118"/>
+    <circle cx="82" cy="82" r="60" stroke-dasharray="23 22 16 80 7 96"/>
+    <circle cx="82" cy="82" r="53" stroke-dasharray="5 4 21 90 23 16"/>
+    <circle cx="82" cy="82" r="48" stroke-dasharray="15 17 8 40 12 12 19 56"/>
+    <circle cx="82" cy="82" r="36" stroke-dasharray="33 39 9 12 145"/>
+  </g>
+  <path fill="#fff8e7" d="M28 36L55 64L19 47L37 52L17 42L31 48ZM34 29L47 47L29 32L43 42ZM111 104L148 117L141 122L128 118L139 125L132 131Z"/>
+  <circle fill="#f73716" cx="82" cy="82" r="30"/>
+  <path fill="none" stroke="#271b1b" stroke-width="1.8" d="M65 71Q79 48 102 72M66 94Q82 108 99 92"/>
+  <path fill="#251c1e" d="M80 66Q82 78 99 81Q85 84 83 96Q79 85 65 83Q79 81 80 66Z"/>
+  <circle cx="82" cy="82" r="4.6" fill="#fffced" stroke="#1f191a" stroke-width="1.7"/>
+ </g>
+</svg>

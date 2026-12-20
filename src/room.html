@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#faf4e9">
+<title>Infinite Canvas</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg?rush">
+<style>
+:root{--paper:#faf4e9;--coal:#231e1d;--blue:#123adc;--red:#e93418;--gap:clamp(14px,2.4vw,40px)}
+*{box-sizing:border-box}html,body{height:100%;width:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--coal);font:14px/1.35 "Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 167 167' width='167' height='167' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23931' d='M0 0H167V167H0z' filter='url(%23t)' opacity='.32'/%3E%3C/svg%3E");opacity:.36;mix-blend-mode:multiply}
+[hidden]{display:none!important} svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button{border:0;cursor:pointer;outline-offset:4px;color:inherit;font:inherit;font-weight:550;letter-spacing:-.02em;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:0;touch-action:manipulation}
+button:focus-visible,main:focus-visible{outline:3px solid var(--blue)}
+main{position:absolute;inset:0;outline-offset:-4px;cursor:grab;touch-action:none}
+main.drag{cursor:grabbing!important}canvas{display:block;width:100%;height:100%}
+header{position:absolute;z-index:3;left:var(--gap);right:var(--gap);top:max(20px,env(safe-area-inset-top));display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+header button,footer button{pointer-events:auto}
+#brand{gap:8px;min-height:42px;align-items:center;--ink:var(--coal);--accent:var(--blue);--ground:var(--paper)}
+#brand .ic-mark{width:var(--size);height:var(--size)}
+#brand .letters{width:calc(1.96 * var(--size));height:var(--size);stroke:none;overflow:visible}
+#brand{--size:clamp(55px,4.1vw,70px)}
+#brand span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#brand:hover .ic-mark{transform:rotate(-9deg)}
+#room-sound{padding:0;width:41px;gap:2.4px}
+#room-sound i{display:block;width:2.3px;height:5px;background:currentColor;border-radius:3px}
+#room-sound i:nth-child(2){height:13px;animation-delay:-.21s}
+#room-sound i:nth-child(3){height:18px;animation-delay:-.47s}
+#room-sound i:nth-child(4){height:10px;animation-delay:-.36s}
+#room-sound[aria-pressed=true]{color:var(--blue)}
+#room-sound[aria-pressed=true] i{animation-name:bars;animation-duration:.56s;animation-direction:alternate;animation-iteration-count:infinite}
+@keyframes bars{from{transform:scaleY(.48)}to{transform:scaleY(1.15)}}
+@media(max-width:730px),(orientation:portrait){#brand{--size:47px}}
+@media(max-width:490px){#brand{--size:41px}#back span{display:none}#back.paper{width:41px;padding:0}.print #brand .letters{display:none}}
+@media(max-height:570px) and (orientation:landscape){#brand{--size:34px}#room-sound{width:34px}}
+.actions{display:flex;align-items:center;gap:10px}
+.paper{background:rgba(255,250,240,.97);border:1.45px solid var(--coal);box-shadow:0 2px 0 #221c1d;border-radius:34px}
+.pill{height:41px;padding:0 16px;font-size:13px}
+#back{color:white;background:var(--blue);border-color:var(--blue)}
+footer{position:absolute;bottom:max(23px,env(safe-area-inset-bottom));left:var(--gap);right:var(--gap);z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none}
+nav,.zoom{display:flex;padding:5px;align-items:center;gap:2px;pointer-events:auto}
+nav button{height:42px;padding:0 clamp(13px,1.26vw,24px);border-radius:30px;font-size:14px;gap:8px}
+nav button[aria-pressed=true]{background:var(--coal);color:var(--paper)}
+nav button[aria-pressed=true] svg{color:#ff684b}
+.zoom{position:absolute;right:0;gap:1px}
+.zoom button{width:38px;height:38px;border-radius:50%}
+.zoom button#home{position:relative;margin-left:6px}
+.zoom button#home:before{position:absolute;left:-4px;height:17px;width:1px;background:#231e1d37;content:''}
+#hint{position:absolute;left:0;display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:-.01em;line-height:1.54}
+#hint svg{color:var(--blue);width:24px;height:24px}
+#hint b{display:block;font-weight:600}
+#hint span{opacity:.73}
+.close #brand,.close #hint{background:rgba(250,244,233,.95);padding:5px 14px 5px 10px;border-radius:25px}
+.close #brand{--size:37px}
+.close #hint{padding:5px 14px} @media(min-width:1021px) and (max-width:1130px){#hint{font-size:12px;gap:5px}} @media(max-width:420px){nav button[data-id="2"]{padding:0 4px;flex:1.45}}
+#load{position:fixed;inset:0;display:grid;place-content:center;z-index:10;background:var(--paper);font:italic 24px Georgia}
+#load div:after{content:'';display:block;height:2px;background:var(--blue);margin-top:14px;animation:load 1s ease-in-out alternate infinite;transform-origin:left}
+@keyframes load{0%{transform:scaleX(.07)}100%{transform:scaleX(1)}}
+#image{position:absolute;z-index:2;top:78px;bottom:94px;left:0;right:0;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+#image img{display:block;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 2px 16px #37231022}
+#image img.room{cursor:zoom-in}
+.print main{visibility:hidden}
+.print .zoom,.print #hint{display:none}
+#tip{position:absolute;z-index:2;pointer-events:none;top:0;left:0;background:var(--coal);color:var(--paper);padding:6px 13px;border-radius:20px;font-weight:550;font-size:13px}
+#tip:after{content:' ↗';color:#ff7558}
+@media(min-width:1021px){.fallback #hint{display:flex}}
+@media(max-width:730px){.fallback #hint{display:flex}}
+@media(hover:hover){button.paper:hover,.zoom button:hover,nav button[aria-pressed=false]:hover{color:var(--blue);background:#ebe7e2}#back:hover{background:var(--coal);border-color:var(--coal)}}
+@media(max-width:1020px){#hint{display:none}footer{justify-content:flex-start}}
+@media(max-width:730px),(orientation:portrait){
+ :root{--gap:16px}#brand{gap:6px}
+ #hint{display:flex;top:-38px;left:50%;transform:translateX(-50%);width:max-content;white-space:nowrap;font-size:12px;gap:6px}#hint b{display:inline}#hint b:after{content:' · ';font-weight:400}#hint svg{width:17px;height:17px}
+ footer{justify-content:center;bottom:max(21px,env(safe-area-inset-bottom))}
+ nav{width:min(480px,100%);justify-content:space-between;border-radius:24px}
+ nav button{flex:1;height:53px;padding:0 6px;gap:3px;flex-direction:column;font-size:12px;border-radius:19px}
+ .zoom{bottom:108px;right:0;gap:0}
+ .zoom button{width:35px;height:35px}
+ .pill{width:41px;height:41px;padding:0}#print span{display:none}#back{width:auto;padding:0 12px}
+ .actions{gap:6px}#image{bottom:108px;top:78px}
+}
+@media(max-width:410px){.close #brand{padding:0 7px;--size:32px}}
+@media(max-width:354px){#brand,.close #brand{--size:30px}nav button{padding:0 1px}.print .actions{gap:3px}.print header{left:9px;right:9px}}
+@media(max-height:570px) and (orientation:landscape){
+ header{top:8px}footer{bottom:10px;justify-content:center}
+ #hint{display:none}nav{width:auto}nav button{font-size:12px;flex-direction:row;height:31px;padding:0 13px;gap:5px}nav svg{width:16px}
+ .zoom{bottom:0;flex-direction:column} .zoom button#home{margin:0}.zoom button#home:before{display:none}.zoom button{height:30px;width:30px}
+ #image{top:48px;bottom:62px}.pill{height:34px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Room theme */
+/* Desk styles */
+</style><!--
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--></head>
+<body>
+<main id="stage" tabindex="0" aria-label="3D room. Select a person, drag to orbit, or scroll to zoom. Number keys 1 through 4 select scenes, Escape returns."></main>
+<div id="image" hidden><img draggable="false" alt=""></div><div id="tip" hidden></div>
+<header>
+<button id="brand" aria-label="Infinite Canvas, return home">
+<!--IC_MARK-->
+<!--ROOM_WORDS-->
+<span>Infinite <i>Canvas</i></span></button>
+<div class="actions">
+<!--ROOM_MUSIC-->
+<!--THEME-->
+<button id="back" class="paper pill" aria-label="Back to room" title="Back to room (Esc)" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>Back to room</span></button>
+<button class="paper pill" id="print" title="View print"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg><span>View print</span></button>
+</div></header>
+<footer>
+<div id="hint"><svg viewBox="0 0 24 24"><path d="m5 3 15 10-7 1 4 6-3 2-4-7-5 5z"/></svg><div aria-live="polite"><b>Pick a figure</b><span>Drag to orbit</span></div></div>
+<nav class="paper" aria-label="Scenes">
+<button data-id="0" aria-pressed="true" title="Full room (0)"><svg viewBox="0 0 24 24"><path d="M2.5 7 12 2l9.5 5v10L12 22l-9.5-5zm0 10 9.5-5 9.5 5M12 2v10"/></svg>Room</button>
+<button data-id="1" aria-pressed="false" title="Desk projects (1)" aria-label="Desk projects"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M6 6h12v8H6zm4 11v3m4-3v3m-8 1h12"/></svg>Desk</button>
+<button data-id="2" aria-pressed="false" title="Playing Game Boy (2)"><svg viewBox="0 0 24 24"><path d="M6 2h12q1 0 1 1v15q0 4-4 4H6q-1 0-1-1V3q0-1 1-1Z"/><path d="M8 5h8v6H8zM7.7 16h3.6m-1.8-1.8v3.6"/><circle cx="14.2" cy="16" r=".62"/><circle cx="16.4" cy="14.7" r=".62"/><path d="M11.2 19h1.6"/></svg>Game Boy</button>
+<button data-id="3" aria-pressed="false" title="About me (3)" aria-label="Phone — About me"><svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M10 5h4M11 19h2"/></svg>Phone</button>
+<button data-id="4" aria-pressed="false" title="Port 09 (4)" aria-label="TV — Port 09"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="m9 2 3 4 4-4M5 9h11v8H5zm14 1v1m0 3v1M6 20v1m12-1v1"/></svg>TV</button>
+</nav>
+<div class="paper zoom"><button id="minus" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="plus" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button><button id="home" aria-label="Reset camera" title="Reset camera (R)"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button></div>
+</footer>
+<!--ARCADE-->
+<!--DESK-->
+<div id="load"><div>Infinite Canvas</div></div>
+<script>const DATA=/* payload */;</script>
+<script src="projects.js"></script>
+<script src="renders.js"></script>
+<script src="television.js"></script>
+<script>/* Studio */</script></body></html>

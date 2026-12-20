@@ -1,0 +1,31 @@
+<svg aria-hidden="true" viewBox="0 0 122 171" class="console">
+ <defs>
+  <pattern id="tone" width="4" height="4" patternUnits="userSpaceOnUse">
+   <circle cx="1" cy="1" r=".92" fill="#191414"/><circle cx="3" cy="3" r=".92" fill="#191414"/>
+  </pattern>
+ </defs>
+ <g stroke="#201918" stroke-width="3.3" fill="#fff7e8" stroke-linejoin="round" stroke-linecap="round">
+  <path stroke="#fffdf5" stroke-width="14" d="M12 7L108 7Q114 8 114 16V132Q114 164 81 164H14Q7 164 7 157V14Z"/>
+  <path d="M14 9L110 8Q116 8 115 16V132Q115 164 81 164H15Q7 164 7 157V14Z" fill="#103adb"/>
+  <path d="M9 8Q11 6 16 7H102Q109 7 109 14L107 129Q105 155 78 156H13Q6 156 7 148L7 15Q7 11 9 8Z"/>
+  <path d="M8 20L108 21M20 9V19M96 10V19M26 14H40" stroke-width="2"/>
+  <path d="M16 30Q16 27 21 27L96 28Q100 28 99 34L98 69Q97 80 88 79L18 78Q15 78 15 73Z" fill="#201918"/>
+  <path d="M29 33L87 34L86 73L28 72Z" fill="#143eff" stroke="none"/>
+  <circle cx="22" cy="49" r="2.4" stroke="none" fill="#ff3c20"/>
+  <g stroke="none" transform="translate(29 34) rotate(1)">
+   <circle cx="43" cy="21" r="10" fill="#ff4627"/>
+   <path fill="#fff6e7" d="M4 10h4v-3h7v3h6v2H4zM38 5h9v2h-9zM2 19h10v1H2z"/>
+   <path fill="#21191a" d="M0 23h6v6h4V18h7v13h8v-4h6v4h6V20h5v6h4v-9h7v10h4v11H0Z"/>
+   <path stroke="#ffc55c" stroke-width="2" d="M12 22h1m-1 4h1m-1 4h1m36-9h1m-1 5h1M6 34h3m30-5h1"/>
+   <path class="bolt" fill="#ffeb44" stroke="#201923" stroke-width="1.6" d="M26 4h11l-6 10h6L21 33l4-13h-6Z"/>
+  </g>
+  <path d="M26 96h10v10h10v10H36v10H26v-10H16v-10h10Z" fill="#201918"/>
+  <path d="M26 108h-7M29 104v-6" stroke="white" stroke-width="1.2"/>
+  <path d="M73 122C59 130 51 111 62 104L85 92C100 85 109 102 97 110Z" fill="url(#tone)" stroke-width="1.1"/>
+  <g fill="#ff351c" stroke-width="2.5"><circle cx="69" cy="112" r="8"/><circle cx="90" cy="101" r="8"/></g>
+  <path d="M64 111l3-3M85 100l3-3" stroke="white" stroke-width="1.6"/>
+  <path d="M35 142l9-5M50 142l9-5" stroke-width="5"/>
+  <path d="M73 137L79 148M79 134l6 11M85 131l6 11M91 128l6 11M97 125l5 9" stroke-width="2.1"/>
+  <path d="M15 86Q26 84 45 86" stroke="#1141df" stroke-width="2.7"/>
+ </g>
+</svg>

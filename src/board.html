@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<title>Silk · Orbit</title><link rel="stylesheet" href="orbit.css"></head>
+<body class="bg-neutral-950 text-stone-100 antialiased overflow-hidden select-none">
+<main id="stage" class="fixed inset-0 overflow-hidden touch-none cursor-grab" tabindex="0" aria-label="Drag to explore. Scroll to zoom. Enter selects the centered image. Use arrows to rotate.">
+<div id="dome" class="absolute inset-0 pointer-events-none"></div><div id="gallery" class="absolute inset-0"></div></main>
+<header class="fixed inset-x-0 top-0 flex items-center gap-3 pointer-events-none px-4 sm:px-7 pt-5 sm:pt-6">
+<button id="silk" disabled class="brand flex items-center gap-2 shrink-0 pointer-events-auto" aria-expanded="false" title="Silk"><img alt="" src="icon48.png" width="32" height="32">Silk</button>
+<h1 id="name" class="truncate text-sm tracking-tight text-white/85"></h1>
+<div class="ml-auto flex gap-2 items-center pointer-events-auto">
+<button id="side" class="glass" title="Keep references beside your project" hidden>Side view</button>
+<button id="find" title="Find a reference (/)" class="glass">Find</button>
+<button id="info" class="glass" title="Why these connect">Details</button>
+<button id="present" class="glass" title="Present without controls (P)">Present</button>
+</div></header>
+<div id="search" class="glass fixed top-20 right-4 sm:right-7 flex gap-3 items-center" hidden><input type="search" id="filter" autocomplete="off" placeholder="Try vinyl, cassette or blue" class="w-full min-w-0 outline-none bg-transparent text-base"><button id="doneFind">Done</button></div>
+<div id="status" role="status" class="fixed inset-x-0 top-1/2 text-center pointer-events-none">Opening your space…</div>
+<div id="selection" class="fixed inset-x-0 bottom-6 sm:bottom-8 flex flex-col items-center pointer-events-none">
+<p id="tip" class="mb-3 text-xs text-stone-200">Drag to explore · Scroll to zoom · Click to select</p>
+<div id="views" class="dock glass flex gap-1 items-center pointer-events-auto">
+<div id="scope" role="group" aria-label="Show covers"><button id="all">All</button><button id="designs">Designs</button><button id="similar">Similar</button></div><div id="sep" class="divider"></div>
+<button id="fit" title="See every image" aria-label="Fit all images"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg></button>
+</div><div class="dock glass flex gap-1 items-center pointer-events-auto"><button id="out" aria-label="Zoom out">−</button><button id="home" title="Recenter">Recenter</button><button id="in" aria-label="Zoom in">+</button>
+<div class="divider"></div><button id="review" class="flex items-center gap-2"><span id="stack" class="flex"></span>Shortlist</button>
+</div></div>
+<aside hidden id="rail" class="fixed flex flex-col p-5 gap-4">
+<div class="flex gap-4 justify-between items-center"><h2 id="railTitle" class="text-2xl tracking-tight">Shortlist</h2><button id="closeRail" aria-label="Close" class="glass">Close</button></div>
+<div id="body" class="flex-1 min-h-0 overflow-y-auto"></div>
+<p id="warning" role="alert" class="text-sm text-orange-200" hidden></p></aside>
+<button id="leave" hidden class="fixed top-5 right-5 glass">Exit presentation</button>
+<dialog id="photo"><img alt="" id="big" class="max-w-full object-contain"><div class="flex justify-center gap-3 my-3 items-center"><button id="previous">←</button><button id="toggle" class="glass">Select</button><button id="next">→</button><button id="closePhoto" class="glass">Close</button></div></dialog>
+<script src="orbit.js"></script></body></html>

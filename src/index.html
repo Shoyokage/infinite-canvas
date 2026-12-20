@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ec">
+<title>Infinite Canvas</title>
+<meta name="description" content="Explore the Infinite Canvas portfolio in an illustrated 3D room. Meet Saahieel Gaikwad, explore Silk and Butterfly Effect, watch the Blender films or see the Port 09 trailer.">
+<link rel="stylesheet" href="site.css">
+<script defer src="ink.js"></script>
+<script defer src="main.js"></script>
+<link rel="icon" type="image/svg+xml" href="mark.svg?rush">
+</head>
+<body>
+<div class="page" id="page">
+  <canvas class="strings" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="./index.html" aria-label="Infinite Canvas home"><!--IC_MARK--></a>
+    <div class="preferences">
+      <button id="quiet" class="skip" aria-label="Continue without music" title="Continue without music" hidden>@icon(volume-off)</button>
+      <button id="sound" class="sound" aria-label="Sound" aria-pressed="false">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="setting">Sound off</span>
+      </button>
+      <button id="skip" class="skip" aria-label="Next track" title="Next track">@icon(player-skip-forward)</button>
+      <output id="now-playing" hidden></output>
+      <!--THEME-->
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="title-area">
+      <h1>
+        <span class="sr">Infinite Canvas</span>
+        @art(lettering)
+        @art(eye)
+        <canvas class="rays" width="194" height="172" aria-hidden="true"></canvas>
+        <canvas class="underline" width="1200" height="100" aria-hidden="true"></canvas>
+      </h1>
+      <!--ARCADE-->
+      </div>
+      <p>One room. Four versions of me.<br>Follow the threads.</p>
+      <div class="entrances">
+        <a class="primary pass" href="room.html"><span>Enter the room @icon(arrow-up-right)</span><i aria-hidden="true"></i></a>
+        <a class="work-link" href="#room/desk">View my work @icon(arrow-up-right)</a>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="rim" aria-hidden="true"></div>
+      <a class="scene-entry" href="room.html" tabindex="-1" aria-label="Enter the interactive room">
+        <img width="720" height="1080" src="media/desk.png" alt="Typing at the keyboard, with red and blue threads taped to his hair" fetchpriority="high" draggable="false">
+      </a>
+      <div class="actor" hidden>
+        <div class="portrait">
+          @art(portrait)
+          <button class="hair" aria-label="Light up the threads"></button>
+          <button class="face" aria-label="Spin the symbols in his glasses"></button>
+          <button class="keys" aria-label="Play the keyboard"></button>
+        </div>
+      </div>
+      <button class="sticker vinyl" aria-label="Play music" title="Play music" aria-pressed="false">
+          @art(record)
+          <svg class="notes" viewBox="0 0 80 62" aria-hidden="true"><path fill="currentColor" d="M26 46C13 42 8 56 18 57C26 58 30 54 29 49L25 23L44 14L48 35C35 31 30 47 43 46Q54 45 51 34L46 4L21 17Z"/></svg>
+        </button>
+
+      <button class="sticker handheld" aria-label="Play Roof Rush" aria-pressed="false">@art(game)<span>Press start!</span></button>
+    </div>
+  </main>
+</div>
+
+<div class="doorway" hidden>
+  <div class="wipe" aria-hidden="true">
+    <img class="blue-ink" src="rays.svg" alt="" draggable="false">
+    @art(iris)
+  </div>
+  <div class="room-window"></div>
+  <div class="loading" role="status">Opening the room…</div>
+</div>
+</body>
+</html>

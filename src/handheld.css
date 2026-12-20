@@ -1,0 +1,33 @@
+/* The game uses the same logical grid in the hero and on the model. */
+.arcade{position:absolute;left:0;top:0;transform-origin:0 0;width:384px;height:384px;display:grid;grid-template-rows:64px 244px 76px;border:none;box-shadow:none;border-radius:2px;background:#121222;font:700 20px/1 CanvasText,sans-serif;color:var(--sheet);touch-action:manipulation}
+.arcade .hud{font-size:21px;gap:12px;padding:0 5px 0 13px}
+.arcade .hud button{width:51px;height:56px}
+.arcade .hud .record{font-size:0}
+.arcade .record b{font-size:18px;color:#e6d9ff}
+.arcade .record b::before{content:"HI ";font-size:15px}
+.arcade .playfield{padding:0;border-radius:0;width:100%;height:100%}
+.arcade .playfield canvas{width:100%;height:100%}
+.arcade .playfield:focus-visible{outline:none}
+.arcade .splash{align-items:center;justify-content:center;gap:18px}
+.arcade .splash .rush{width:89%;height:auto;margin:0;stroke:none;overflow:visible}
+.arcade .prompt{font-size:23px;margin:0}
+.arcade .result{font-size:31px;line-height:1.1}
+.arcade .controls{height:100%;font-size:20px;line-height:1.02;padding:6px 12px;letter-spacing:-.035em}
+.arcade .power{font-size:16px}
+.arcade .sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+.arcade.standalone{top:50%;left:50%;translate:-50% -50%;width:min(85vw,60dvh);height:auto;grid-template-rows:auto auto auto;border:3px solid var(--black);border-radius:10px}
+.standalone .playfield{aspect-ratio:2/1}
+.standalone .hud,.standalone .controls{font-size:clamp(11px,3.5cqw,17px)}
+.standalone .hud button{width:10cqw;height:10cqw}
+.standalone .record b{font-size:3.4cqw}
+.standalone .splash{gap:6px}
+.standalone .splash .rush{width:66%}
+.standalone .prompt{font-size:4cqw}
+.playing-console #stage{cursor:pointer}
+.playing-console .zoom{right:0}
+@media(max-width:739px),(orientation:portrait){
+ .playing-console .zoom{bottom:80px}
+}
+@media(max-width:739px),(orientation:portrait){
+ .playing-console #hint{display:none}
+}

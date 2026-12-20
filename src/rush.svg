@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="rush" aria-hidden="true" viewBox="0 0 528 134">
+ <defs>
+  <path id="r" fill-rule="evenodd" d="M0 96V2L29 1Q55 0 54 22V37Q54 52 43 56L56 95L32 97 22 61H20V96ZM20 18V44H26Q32 44 32 37V24Q32 17 26 18Z"/>
+  <path id="o" fill-rule="evenodd" d="M0 22Q1 0 27 0T54 21V75Q54 98 27 98Q0 98 0 76ZM21 23V75Q21 82 27 82T33 75V23Q33 16 27 16T21 23Z"/>
+  <g id="roof">
+   <use href="#r"/><use href="#o" x="59" y="1"/><use href="#o" x="118"/>
+   <path d="M177 97V1H225L224 20H199V41H221V60H199L200 96Z"/>
+  </g>
+  <g id="rush-word">
+   <use href="#r"/>
+   <path d="M59 1H81V73Q81 80 87 80Q93 80 93 73V0H114V73Q114 98 87 98T59 74Z"/>
+   <path d="M119 61H140V74Q140 82 146 82Q153 82 152 73Q152 66 139 57Q119 44 120 26Q120 0 146 0Q173 0 173 22V33L152 34V23Q152 16 146 16Q140 16 141 24Q141 32 155 42Q175 56 174 71Q174 98 146 98Q119 98 119 75Z"/>
+   <path d="M180 96V1H201V38H214V1H236V96H214V57H201V96Z"/>
+  </g>
+  <g id="race-type" stroke-linejoin="round" paint-order="stroke">
+    <use href="#roof" fill="#fff6df"/><use href="#rush-word" x="246" fill="#ff4921"/>
+  </g>
+ </defs>
+ <g transform="translate(23 17)">
+  <use href="#race-type" x="-3" y="8" stroke="#1b1421" stroke-width="10"/>
+  <use href="#race-type" stroke="#1b1421" stroke-width="8"/>
+  <use href="#race-type"/>
+  <path d="M246 -6L217 48 233 46 218 102 259 32 240 37Z" fill="#ffdf49" stroke="#1b1421" stroke-width="3"/>
+ </g>
+</svg>

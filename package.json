@@ -1,0 +1,18 @@
+{
+  "name": "infinite-canvas",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs docs --hosted",
+    "offline": "node build.mjs offline",
+    "verify": "node test/verify.mjs",
+    "test": "npm run verify && node test/score.cjs && node test/release.cjs"
+  },
+  "devDependencies": {
+    "@tabler/icons": "3.60.0",
+    "esbuild": "0.28.2",
+    "three": "0.187.0",
+    "playwright-core": "1.66.1"
+  }
+}

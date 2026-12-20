@@ -1,0 +1,9 @@
+node_modules/
+offline/
+.DS_Store
+._*
+*.log
+.env*
+coverage/
+playwright-report/
+test-results/

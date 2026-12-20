@@ -1,0 +1,94 @@
+<svg class="expressions" aria-hidden="true" viewBox="0 0 720 1080">
+  <defs>
+    <path id="eye-space" d="M268 506.3Q296 504.2 327.2 515.8Q298.4 532.4 268 506.3Z"/>
+    <clipPath id="gaze-mask"><use href="#eye-space"/></clipPath>
+    <g id="open-eye">
+      <use href="#eye-space" fill="#ffefdc"/>
+    </g>
+    <path id="shine" d="M0-33Q4-4 24 0Q4 4 0 33Q-4 4-24 0Q-4-4 0-33Z" stroke-linejoin="round"/>
+  </defs>
+  <g class="eyes" fill="#21191a">
+    <g class="socket">
+      <use href="#open-eye"/>
+      <g clip-path="url(#gaze-mask)"><ellipse cx="295.2" cy="516.2" rx="10.5" ry="12.2"/></g>
+    </g>
+  </g>
+  <defs>
+    <path id="lens-window" d="M235 489Q237 481 252 482L312 488Q344 490 341 518L338 541Q335 561 315 562Q279 564 257 552Q238 538 235 489Z"/>
+    <clipPath id="left-glass"><use href="#lens-window"/></clipPath>
+    <clipPath id="right-glass"><use href="#lens-window" transform="translate(720 0) scale(-1 1)"/></clipPath>
+    <pattern id="speckle" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".92" fill="#1e1718"/><circle cx="4.5" cy="4.5" r=".92" fill="#1e1718"/>
+    </pattern>
+    <path id="volt" d="M-4-30L20-30 4-5 20-7-13 33-5 6-21 8Z"/>
+    <path id="love" d="M0 26L-26 2C-45-19-15-38 0-15C14-38 45-19 26 2Z"/>
+    <path id="star" d="M0-32L10-11 33-9 16 8 20 31 0 19-20 31-16 8-33-9-10-11Z"/>
+    <path id="lucky" d="M-23-24L25-27 23-13Q3 6 3 28L-17 29Q-12 6 5-11L-22-9Z"/>
+    <path id="lens-light" fill="#fff7e7" opacity=".5" d="M227 509l43-34h9l-48 39ZM228 523l61-49h6l-62 54ZM295 568l53-45v4l-53 46Z"/>
+    <path id="flash-line" d="M0 0L-59-24-54-9-103-17-31 15-39-2Z" stroke="#21191a" stroke-width="4" stroke-linejoin="round"/>
+  </defs>
+  <g class="jackpot" opacity="0">
+    <g clip-path="url(#left-glass)">
+      <rect x="229" y="476" width="120" height="98" fill="#123eff"/>
+      <rect x="229" y="476" width="120" height="98" fill="url(#speckle)" opacity=".68"/>
+      <g transform="translate(292 522) rotate(6)"><g class="reel"></g></g>
+      <use href="#lens-light"/>
+    </g>
+    <g clip-path="url(#right-glass)">
+      <rect x="370" y="476" width="120" height="98" fill="#ff3619"/>
+      <rect x="370" y="476" width="120" height="98" fill="url(#speckle)" opacity=".62"/>
+      <g transform="translate(428 522) rotate(-6)"><g class="reel"></g></g>
+      <use href="#lens-light" transform="translate(720 0) scale(-1 1)"/>
+    </g>
+    <path d="M321 603Q350 615 400 600Q385 630 361 630Q335 630 321 603Z" fill="#21191a" stroke="#21191a" stroke-width="3.3" stroke-linejoin="round"/>
+    <path d="M329 608Q355 616 393 605Q380 623 359 623Q339 623 329 608Z" fill="#fffcf0"/>
+    <path d="M342 610l3 8M365 611v7M379 608l-3 10" stroke="#21191a" stroke-width="1.7"/>
+    <path d="M270 571l-4 9m11-7-4 9m11-7-4 9m159-9-4 9m12-11-4 9m11-11-4 9" fill="none" stroke="#fa3519" stroke-linecap="round" stroke-width="3.4"/>
+  </g>
+  <g class="surge" opacity="0">
+    <use href="#flash-line" fill="#1140fc" transform="translate(208 507) rotate(6)"/>
+    <use href="#flash-line" fill="#ff391b" transform="translate(513 506) scale(-1 1) rotate(9)"/>
+    <use href="#flash-line" fill="#ff391b" transform="translate(214 546) rotate(-26) scale(.58)"/>
+    <use href="#flash-line" fill="#123eff" transform="translate(509 546) scale(-1 1) rotate(-21) scale(.58)"/>
+    <g stroke="#20191a" stroke-width="3" fill="#fff5e6">
+      <use href="#shine" transform="translate(232 478) scale(.94)"/>
+      <use href="#shine" transform="translate(488 475) scale(.86)"/>
+      <use href="#shine" transform="translate(133 435) scale(.53)"/>
+      <use href="#shine" transform="translate(580 438) scale(.57)"/>
+    </g>
+  </g>
+  <g class="glint" opacity="0" stroke="#21191a" stroke-width="3">
+    <use href="#shine" x="0" fill="#fff8e9"/>
+    <use href="#shine" fill="#ff351c" transform="translate(29 -27) scale(.51)"/>
+  </g>
+  <g class="charge" stroke="#fff2d6" stroke-width="6" stroke-linecap="round" fill="none">
+    <path pathLength="1" d="M218 319Q147 252 110 210Q66 159 74 0"/>
+    <path pathLength="1" d="M256 221C206 164 101 115 184 0"/>
+    <path pathLength="1" d="M363 274Q339 216 321 177Q289 98 277 0"/>
+    <path pathLength="1" d="M472 302C490 117 460 -127 720 147"/>
+    <path pathLength="1" d="M511 297C586 184 591 108 720 250"/>
+  </g>
+  <g class="sparks" opacity="0" fill="#fff8e6" stroke="#21191a" stroke-width="3">
+    <use href="#shine" transform="translate(171 285) scale(1.1)"/>
+    <use href="#shine" transform="translate(576 250) scale(.74)"/>
+    <use href="#shine" transform="translate(277 146) scale(.62)"/>
+    <path d="M359 221L394 145L374 149L398 83L345 98L330 174L353 164Z" fill="#ff3619" stroke="#fff8e6" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <g class="caps" fill="none" stroke="#21191a" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M17 998L73 1006L58 1035L4 1025Z"/>
+    <path d="M73 1006L118 1016L121 1042L58 1035Z"/>
+    <path d="M239 1016L286 1018L282 1057L229 1053Z"/>
+    <path d="M285 1018L334 1019L332 1058L282 1057Z"/>
+    <path d="M334 1019L385 1019L386 1058L332 1058Z"/>
+    <path d="M385 1019L434 1018L437 1057L386 1058Z"/>
+    <path d="M434 1018L480 1016L490 1053L437 1057Z"/>
+    <path d="M602 1016L647 1006L662 1035L599 1042Z"/>
+    <path d="M648 1006L703 998L716 1025L662 1035Z"/>
+    <path d="M243 992Q269 999 269 981L286 981L285 1018L239 1016Z"/>
+    <path d="M286 981L335 982L334 1019L285 1018Z"/>
+    <path d="M335 982H384L385 1019H334Z"/>
+    <path d="M384 982L433 981L434 1018L385 1019Z"/>
+    <path d="M433 981L451 980Q451 1001 478 991L480 1016L434 1018Z"/>
+  </g>
+  <path class="taps" d="M0 0L-20 -36M16 -8L21 -56M34 7L55 -22" opacity="0" stroke="#ff371a" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg>
