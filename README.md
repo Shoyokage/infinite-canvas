@@ -23,7 +23,7 @@ node test/verify.mjs https://shoyokage.github.io/infinite-canvas/
 | `#room/desk/butterfly-effect` | Beverage identity, team credits, seven images and three visual stories |
 | `#room/desk/silk` | Editorial illustration, the interactive reference board, Midnight Radio, product workflow and motion |
 | `#room/game-boy` | Five Blender projects, 48 stills and four videos. Select Game Boy again to play Roof Rush |
-| `#room/game-boy/play` | Tap or press Space to jump twice. Midair, hit ↓, the D-pad or Slam to dive. Centre a landing on a bot to triple the bounce score. Grab five bolts for a four-second boost. Press P to pause or Esc to return. |
+| `#room/game-boy/play` | Flick the joystick up or tap Jump to jump. Repeat in midair for a double jump. Flick down or tap Slam to dive. With a keyboard use Space and ↓. Centre a landing on a bot to triple the bounce score. Grab five bolts for a four-second boost. Press P to pause or Esc to return. |
 | `#room/game-boy/zombie-crash` | PS1 Zombie Movie, 49 seconds with the original soundtrack |
 | `#room/phone` | Saahieel’s portrait, Blender work, links to Silk and Port 09, email, LinkedIn and Instagram |
 | `#room/tv` | Port 09 preview and development status |
@@ -44,7 +44,7 @@ npm run build
 npm test
 ```
 
-The browser test starts its own local server beneath a repository path. It checks the WebGL canvas, music, navigation, image viewer, clips, credits, Silk details and direct links at desktop and mobile sizes. The audio check renders each track in memory. For a WAV export run `EXPORT_AUDIO=../soundtrack node test/score.cjs` on macOS.
+The browser test starts its own local server beneath a repository path. It checks the WebGL canvas, music, navigation, image viewer, clips, credits, Silk details and direct links at desktop and mobile sizes. For a two-thumb test using mobile Chrome emulation, run `BASE=https://shoyokage.github.io/infinite-canvas/ node test/gamepad.cjs` after deployment. It checks the joystick, simultaneous touches, pause and exit at three phone sizes. The audio check renders each track in memory. For a WAV export run `EXPORT_AUDIO=../soundtrack node test/score.cjs` on macOS.
 
 * Edit the hero, room interface and music in `src/`. The build writes the HTML and bundles into `docs/`.
 * Edit project records directly in `docs/projects.js`, `docs/renders.js` and `docs/television.js`. Keep filenames and relative paths case-correct. Keep the original media, fonts, licenses and scene assets in `docs/`. The build uses these as inputs.

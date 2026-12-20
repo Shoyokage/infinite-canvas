@@ -89,7 +89,10 @@ async function check(width,autoplay){
   await el('.arcade[data-state="running"]').waitFor()
   await p.keyboard.press('p')
   await el('.arcade[data-state="paused"]').waitFor()
-  await click('[data-id="2"]')
+  if(width<500){
+    await el('.stop').tap()
+    await el('nav').waitFor()
+  }else await click('[data-id="2"]')
   await el('#desk').waitFor()
   let stills=0,films=0
   for(const slug of projects){

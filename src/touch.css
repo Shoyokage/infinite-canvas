@@ -1,0 +1,158 @@
+/* The handheld and hero share a two-thumb controller. Keep actions outside
+   the LCD so that playing never hides the next obstacle. */
+.touch-arcade{
+ --key:clamp(63px,18.5vw,86px);
+ --stick:clamp(90px,26vw,120px);
+ --pad-ink:#211921;
+ --pad-paper:#fff6e6;
+ --pad-edge:3px;
+}
+.gamepad,.stick,.pad-keys,.gamepad button{
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+ -webkit-touch-callout:none;
+}
+.gamepad{
+ position:relative;z-index:2;
+ display:flex;align-items:center;justify-content:space-between;
+ margin:18px auto 0;padding:9px clamp(9px,3.5vw,22px) 13px;
+ background-color:var(--pad-paper);
+ border:var(--pad-edge) solid var(--pad-ink);border-radius:28px;
+ box-shadow:0 4px 0 var(--pad-ink),0 0 0 2px var(--pad-paper);
+ color:var(--pad-ink);
+ font:800 14px/1 Text,CanvasText,sans-serif;
+}
+.stick{
+ position:relative;display:grid;place-items:center;flex:none;cursor:grab;
+ width:var(--stick);height:var(--stick);border-radius:50%;
+ background:radial-gradient(circle,#574d55 0 34%,#372f39 35% 44%,var(--pad-ink) 45%);
+ border:2px solid var(--pad-ink);
+ box-shadow:0 2px #fff,0 4px #b19e91;
+}
+.stick svg{
+ position:absolute;top:0;width:22%;height:22%;color:var(--pad-paper);
+ pointer-events:none;stroke-width:3.5;
+}
+.stick svg:last-child{top:auto;bottom:0}
+.knob{
+ position:absolute;width:54%;height:54%;border:3px solid var(--pad-ink);border-radius:50%;
+ background:var(--pad-paper);
+ box-shadow:inset -2px -5px #dac7b1,0 4px var(--pad-ink);
+ pointer-events:none;transition:transform .14s cubic-bezier(.18,1.45,.5,1);
+}
+.knob::after{
+ content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid #251f24;
+ background:radial-gradient(var(--pad-ink) 1px,transparent 1.15px) 50% 50%/5px 5px;
+}
+.stick[data-held]{cursor:grabbing}
+.stick[data-held] .knob{transition:none}
+.pad-keys{display:flex;align-items:center;gap:clamp(9px,3vw,19px);padding-block:10px}
+.pad-keys button{
+ padding:0;
+ --face:#133ede;--rim:#08238e;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
+ width:var(--key);height:var(--key);border:var(--pad-edge) solid var(--pad-ink);
+ border-radius:50%;background:var(--face);color:#fff9ea;
+ box-shadow:inset 0 3px #ffffff52,0 4px var(--rim),0 7px var(--pad-ink);
+ font:inherit;font-size:calc(var(--key)*.211);letter-spacing:-.035em;
+ transition:translate 85ms,box-shadow 85ms;
+}
+.pad-keys .jump{--face:#fa401e;--rim:#b2230d;position:relative;top:-10px;color:#211921}
+.pad-keys .slam{position:relative;top:10px}
+.pad-keys svg{width:36%;height:36%;stroke-width:3}
+.pad-keys button:disabled{opacity:1;cursor:default}
+.gamepad[data-airborne] .slam{outline:3px solid var(--pad-ink);outline-offset:3px}
+.pad-keys button:focus-visible{outline:3px dashed var(--pad-ink);outline-offset:6px}
+.gamepad .pad-keys button:active,.gamepad[data-tilt=jump] .jump,.gamepad[data-tilt=slam] .slam{
+ translate:0 5px;scale:1;box-shadow:inset 0 2px #0002,0 2px var(--pad-ink);
+}
+.touch-arcade .arcade .controls{font-size:clamp(12px,3.55cqw,16px);line-height:1.17;min-height:44px;padding:3px 10px;letter-spacing:-.02em}
+.touch-arcade #how{text-wrap:balance}
+.touch-arcade .arcade .hud{font-size:clamp(12px,3.7cqw,20px);padding:0 2px 0 10px;gap:2%}
+.touch-arcade .arcade .hud button{width:44px;height:44px;flex:none}
+.touch-arcade .arcade .hud .stop{margin-left:-2%}
+.touch-arcade .arcade .playfield{touch-action:none}
+.touch-arcade .arcade .record b{font-size:clamp(11px,3.45cqw,18px)}
+.touch-arcade .arcade .record b::before{font-size:.84em}
+.touch-arcade .arcade .power{font-size:1em}
+.touch-arcade .arcade .prompt{font-size:clamp(14px,4cqw,20px);padding:.6em 1.1em}
+.touch-arcade .arcade .result{font-size:clamp(20px,6cqw,34px)}
+.touch-arcade .arcade .splash{justify-content:center;gap:4cqw}
+.touch-arcade .arcade .splash .rush{width:75%;margin:0}
+.touch-arcade .arcade .prompt{margin:0}
+.touch-arcade .arcade .playfield canvas{height:100%;object-fit:fill}
+.gaming.touch-arcade .title-area{width:100%}
+.gaming.touch-arcade .intro{padding-top:max(75px,calc(env(safe-area-inset-top) + 62px))}
+.gaming.touch-arcade .entrances{margin-top:8px}
+
+/* In the room, lock the LCD during touch play. Orbit and zoom return on exit. */
+.playing-console.touch-arcade footer{display:none}
+.playing-console.touch-arcade .arcade{
+ --lcd-width:min(93vw,60dvh,630px);
+ transform:none!important;translate:-50% -50%;left:50%;top:35dvh;
+ width:var(--lcd-width);height:max(calc(var(--lcd-width)*.5 + 94px),min(36dvh,72vw));
+ grid-template-rows:44px 1fr 44px;
+ border:3px solid var(--black);border-radius:10px;
+ box-shadow:0 0 0 2px var(--sheet),-4px 5px 0 var(--black);z-index:2;
+}
+.playing-console.touch-arcade .gamepad{
+ position:absolute;left:50%;translate:-50% 0;width:min(92vw,520px);
+ bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));margin:0;
+}
+.playing-console.touch-arcade .playfield{min-height:0}
+.playing-console.touch-arcade #stage{cursor:default}
+@media(max-height:650px) and (orientation:portrait){
+ .playing-console.touch-arcade .arcade{top:calc(max(73px,env(safe-area-inset-top) + 55px) + var(--lcd-width)*.25 + 47px)}
+ .touch-arcade{--stick:88px;--key:62px}
+ .playing-console.touch-arcade .gamepad{padding-block:6px 10px}
+}
+@media(orientation:landscape){
+ .touch-arcade{
+   --side:max(env(safe-area-inset-left),env(safe-area-inset-right),4.5vw,20px);
+   --stick:clamp(82px,13vw,120px);--key:clamp(62px,10vw,88px);
+   --lcd:min(calc(100vw - 2 * (var(--stick) + var(--side) + 16px)),calc(165dvh - 165px),690px);
+ }
+ html:has(.gaming.touch-arcade){overflow:hidden;overscroll-behavior:none}
+ .gaming.touch-arcade .title-area{
+   position:fixed;inset:0;z-index:5;
+   background:var(--ground);isolation:isolate;
+ }
+ .gaming.touch-arcade .title-area::before{
+   content:"";position:absolute;inset:0;opacity:.2;
+   background:var(--grain);pointer-events:none;
+ }
+ .gaming.touch-arcade .arcade,.playing-console.touch-arcade .arcade{
+   position:absolute;left:50%;top:50%;translate:-50% -50%;
+   width:var(--lcd);height:auto;display:grid;grid-template-rows:44px auto 44px;
+ }
+ .playing-console.touch-arcade header{top:max(7px,env(safe-area-inset-top))}
+ .playing-console.touch-arcade .arcade{
+   --span:min(var(--lcd),calc(200dvh - 350px));
+   top:max(calc(102px + var(--span)*.25),36dvh);
+   width:var(--span);
+ }
+ .gamepad[data-airborne] .slam{outline-color:#ffd938}
+ .touch-arcade .arcade .playfield{height:auto;aspect-ratio:2}
+ .touch-arcade .gamepad,.playing-console.touch-arcade .gamepad{
+   position:absolute;top:50%;left:var(--side);right:var(--side);bottom:auto;
+   width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none;
+   translate:0 -50%;pointer-events:none
+ }
+ .gamepad .stick,.gamepad .pad-keys{pointer-events:auto}
+ .gamepad .stick{box-shadow:0 0 0 4px var(--pad-paper),0 0 0 7px var(--pad-ink)}
+ .gamepad .pad-keys{flex-direction:column-reverse;gap:15px;width:var(--stick)}
+ .gamepad .pad-keys button{top:auto;border:3px solid var(--pad-ink);outline:3px solid var(--pad-paper);outline-offset:1px}
+}
+@media(orientation:landscape) and (max-height:450px){
+ .playing-console.touch-arcade .arcade{
+   --span:min(var(--lcd),calc(200dvh - 350px - 2 * env(safe-area-inset-bottom)));
+ }
+}
+@media(orientation:landscape) and (max-height:300px){
+ .playing-console.touch-arcade header{display:none}
+ .playing-console.touch-arcade .arcade{top:50%;width:min(var(--lcd),calc(200dvh - 230px))}
+}
+@media(prefers-reduced-motion:reduce){
+ .gamepad :is(.knob,button){transition:none}
+}

@@ -213,6 +213,10 @@ stage.addEventListener('pointerdown',e=>{
  if(screenView){
    // Keep focus in the running game while interacting with the 3D controls.
    e.preventDefault()
+   if(document.body.classList.contains('touch-arcade')){
+     if(e.isPrimary)consoleGame.input(hands.onPad(e.clientX,e.clientY,camera,width,height))
+     return
+   }
    if(anim)return
  }
  anim=null;highlight();stage.setPointerCapture(e.pointerId)
@@ -252,7 +256,7 @@ function release(e){
 }
 for(const name of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(name,release)
 stage.addEventListener('pointerleave',()=>{if(hoverMove)cancelAnimationFrame(hoverMove);highlight()})
-stage.addEventListener('wheel',e=>{e.preventDefault();highlight();zoomBy(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.026:.00156),-.283,.283)),true)},{passive:false})
+stage.addEventListener('wheel',e=>{e.preventDefault();if(document.body.classList.contains('touch-arcade'))return;highlight();zoomBy(Math.exp(clamp(e.deltaY*(e.deltaMode===1?.026:.00156),-.283,.283)),true)},{passive:false})
 picture.onclick=e=>{
  if(active||printing)return
  const r=picture.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height

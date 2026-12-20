@@ -53,3 +53,5 @@
  .gaming .intro{padding:65px 0 20px}
  .gaming .hud button{width:33px}
 }
+.controls .slam{gap:.2em}
+.controls .slam svg{height:1.05em;width:1.05em;stroke-width:2.5}

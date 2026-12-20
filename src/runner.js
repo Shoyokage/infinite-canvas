@@ -4,6 +4,8 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const clamp=(a,b,x)=>Math.max(a,Math.min(b,x))
  const field=$('.playfield'),toggle=$('.pause')
+ const pad=game.parentElement.querySelector('.gamepad')
+ const touch=matchMedia('(pointer:coarse), (max-width:740px), (max-height:560px) and (max-width:1024px)')
  const canvas=field.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false})
  const W=canvas.width,H=canvas.height,X=66,floor=159
  const ink='#1c1728',cream='#fff6e4',red='#ff4026',gold='#ffdc36',blue='#1645f6'
@@ -302,13 +304,25 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
    meter.setAttribute('aria-label',rush>0?'Invincible':charge+' of 5 bolts')
    $('.record b').textContent=digits(Math.max(best,score))
    scoreEl.textContent=digits(score)
-   const tap=matchMedia('(pointer:coarse)').matches?'Tap':'Space'
-   $('#how').textContent=mode==='lost'&&peakCombo?'Best chain ×'+peakCombo:
-    mode!=='running'?tap+' to jump. Again for a double jump.':
-    rush>0?'Smash through!':charge<2?'Grab 5 bolts!':'Slam onto bots!'
+   const tips=$('#how')
+   if(mode==='lost'&&peakCombo)tips.textContent='Best chain ×'+peakCombo
+   else if(mode==='paused')tips.textContent=touch.matches?'Tap Resume to keep running.':'Press P to resume.'
+   else if(mode!=='running')tips.textContent=touch.matches?'Auto-run. Flick ↑ to jump, ↓ to slam.':'Space to jump. Again for a double jump.'
+   else if(rush>0)tips.textContent='Smash through!'
+   else if(touch.matches)tips.textContent=charge<3?'Tap Jump again in midair.':'Slam on bots. Grab 5 bolts!'
+   else tips.textContent=charge<2?'Grab 5 bolts!':'Slam onto bots!'
+ }
+ // Ring the Slam key only while a dive is available, including after a bounce.
+ function showSlam(){
+   if(pad.hidden)return
+   const canDive=mode==='running'&&height>=1&&!diving
+   if(canDive!==pad.hasAttribute('data-airborne'))pad.toggleAttribute('data-airborne',canDive)
  }
  function setMode(next){
    mode=next;game.dataset.state=next
+   if(mode!=='running')resetStick()
+   showSlam()
+   down.disabled=mode!=='running'
    cancelAnimationFrame(raf)
    if(mode==='off')return
    if(mode==='lost')save()
@@ -320,7 +334,7 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
    toggle.disabled=mode==='lost'||mode==='ready'
    toggle.title=mode==='paused'?'Resume (P)':'Pause (P)'
    toggle.setAttribute('aria-label',mode==='paused'?'Resume game':'Pause game')
-   message.textContent=mode==='running'?'Run started. Press P to pause.':$('.result').textContent+' '+action
+   message.textContent=mode==='running'?(touch.matches?'Run started. Jump twice or slam in midair.':'Run started. Press P to pause.'):$('.result').textContent+' '+action
    paint()
    if(mode==='running'){last=performance.now();raf=requestAnimationFrame(loop)}
  }
@@ -388,7 +402,7 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
  // the top of a bot restores a jump, using the same collision as a bounce.
  function slam(){
    if(mode!=='running'||diving||height<1)return
-   diving=true;vy=-510;queue=0;jumps=2
+   diving=true;vy=-510;queue=0;jumps=2;showSlam()
    onPress?.('slam');cue(49)
    emit(X,floor-height-12,[gold,cream],9)
  }
@@ -450,13 +464,14 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
      const dt=Math.min(elapsed,1/120)
      advance(dt);elapsed-=dt
    }
-   if(mode==='running'){paint();raf=requestAnimationFrame(loop)}
+   if(mode==='running'){showSlam();paint();raf=requestAnimationFrame(loop)}
  }
  function open(on){
    if(on===!game.hidden)return
    if(!on)save()
    else best=Math.max(best,saved())
    game.hidden=!on
+   layoutControls()
    if(handheld){
     page.classList.toggle('gaming',on)
     handheld.setAttribute('aria-pressed',String(on))
@@ -469,15 +484,18 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
    }
    reset();setMode('ready');field.focus({preventScroll:true})
    if(!handheld)return
-   const box=game.getBoundingClientRect()
-   if(box.top<0||box.bottom>innerHeight)game.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+   const area=touch.matches?game.parentElement:game
+   const box=area.getBoundingClientRect()
+   if(box.top<0||box.bottom>innerHeight)area.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
  }
- function play(){
+ function play(launchJump=false){
+   const fromSplash=mode==='ready'||mode==='lost'
    if(mode==='lost')reset()
    if(mode==='running'){
      if(!diving)queue=.11
    }else if(mode!=='off'){
-     onPress?.('start')
+     if(launchJump&&fromSplash)queue=.11
+     else onPress?.('start')
      setMode('running')
    }
  }
@@ -494,16 +512,69 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
  const exit=()=>onExit?onExit():open(false)
  $('.stop').addEventListener('click',exit)
  toggle.addEventListener('click',switchPause)
- const down=$('.slam')
- down.addEventListener('pointerdown',e=>{
-   if(e.button!==0)return
-   e.preventDefault()
+ const down=$('.slam'),up=pad.querySelector('.jump'),stick=pad.querySelector('.stick')
+ const knob=stick.querySelector('.knob')
+ let grip=null
+ function layoutControls(){
+   const visible=touch.matches&&!game.hidden
+   page.classList.toggle('touch-arcade',visible)
+   pad.hidden=!visible
+   if(!visible)pad.removeAttribute('data-airborne')
+   // Keep a single Slam button, including its keyboard and screen reader behaviour.
+   if(visible)up.before(down)
+   else meter.before(down)
+   resetStick()
+   if(!game.hidden&&mode!=='off')stats()
+ }
+ touch.addEventListener('change',layoutControls)
+ function padAction(direction){
    field.focus({preventScroll:true})
-   slam()
+   if(direction===1)return slam()
+   // A press from the splash both starts the run and jumps.
+   play(true)
+ }
+ for(const [button,direction] of [[down,1],[up,-1]]){
+   button.addEventListener('pointerdown',e=>{
+     if(e.button!==0)return
+     e.preventDefault()
+     padAction(direction)
+   })
+   // Keyboard and assistive activation do not have a pointerdown.
+   button.addEventListener('click',e=>{if(!e.detail)padAction(direction)})
+ }
+ function resetStick(){
+   if(!grip)return
+   grip=null
+   stick.removeAttribute('data-held')
+   knob.style.removeProperty('transform')
+   pad.removeAttribute('data-tilt')
+ }
+ function tilt(e){
+   if(e.pointerId!==grip?.id)return
+   const {x,y,r}=grip
+   const dx=clamp(-1,1,(e.clientX-x)/r),dy=clamp(-1,1,(e.clientY-y)/r)
+   knob.style.transform='translate('+dx*6+'px,'+dy*r*.49+'px)'
+   // Rearm only when the stick returns through neutral or changes direction.
+   if(Math.abs(dy)<.15){grip.direction=0;delete pad.dataset.tilt}
+   if(Math.abs(dy)<.33||grip.direction===Math.sign(dy))return
+   grip.direction=Math.sign(dy)
+   pad.dataset.tilt=dy<0?'jump':'slam'
+   padAction(grip.direction)
+ }
+ stick.addEventListener('pointerdown',e=>{
+   if(grip||e.button!==0)return
+   e.preventDefault()
+   const rect=stick.getBoundingClientRect()
+   grip={id:e.pointerId,x:rect.left+rect.width/2,y:rect.top+rect.height/2,r:rect.height/2,direction:0}
+   stick.setPointerCapture(e.pointerId)
+   stick.dataset.held=''
+   tilt(e)
  })
- down.addEventListener('click',e=>{
-   if(e.detail===0){field.focus({preventScroll:true});slam()}
- })
+ stick.addEventListener('pointermove',tilt)
+ for(const type of ['pointerup','pointercancel','lostpointercapture']){
+   stick.addEventListener(type,e=>{if(e.pointerId===grip?.id)resetStick()})
+ }
+ pad.addEventListener('contextmenu',e=>e.preventDefault())
  field.addEventListener('pointerdown',e=>{
    if(e.button===0&&e.isPrimary){field.focus({preventScroll:true});play()}
  })
@@ -521,7 +592,9 @@ export function installRunner({game,page,handheld,cue,onExit,onPress}){
     if(!e.repeat)play()
    }
  })
- game.addEventListener('focusout',e=>{if(!game.contains(e.relatedTarget))freeze()})
+ for(const area of [game,pad])area.addEventListener('focusout',e=>{
+   if(!game.contains(e.relatedTarget)&&!pad.contains(e.relatedTarget))freeze()
+ })
  window.addEventListener('blur',freeze)
  window.addEventListener('pagehide',()=>{if(!game.hidden)save()})
  document.addEventListener('visibilitychange',()=>{if(document.hidden)freeze()})
