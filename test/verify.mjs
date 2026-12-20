@@ -35,14 +35,14 @@ globalThis.window={}
 await import('../docs/projects.js')
 await import('../docs/renders.js')
 await import('../docs/television.js')
-for(const item of ['media/saahieel.png','media/port-preview.mp4'])required(item)
+for(const item of ['illustrations/room.webp','media/saahieel.png','media/port-preview.mp4'])required(item)
 assert(!files.some(p=>p.startsWith('port09/')||p==='port-09.html'),'Port 09 is a preview only')
 const projects=[...window.DESK_PROJECTS,...window.RENDER_PROJECTS,...window.TV_PROJECTS]
 const slugs=new Set()
 for(const p of projects){
  assert(!slugs.has(p.slug),'Duplicate project slug: '+p.slug)
  slugs.add(p.slug)
- for(const f of [p.cover,p.heading,p.board])if(f)required(f)
+ for(const f of [p.cover,p.heading,p.board,p.sketch])if(f)required(f)
  for(const [url,caption,alt,thumb] of p.images){
    required(url)
    if(thumb)required(thumb)

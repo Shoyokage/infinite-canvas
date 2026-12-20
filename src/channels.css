@@ -8,8 +8,8 @@
 #files .profile button{display:inline;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:.13em;font:inherit;font-weight:800}
 .dev-status{cursor:default;white-space:nowrap}
 .contact,.broadcast{display:flex;gap:2.3cqw}
-.contact a,.broadcast button,.broadcast .dev-status,#case .dev-status{display:flex;flex:1;justify-content:center;align-items:center;gap:.46em;min-height:44px;padding:.78em .2em;color:var(--paper);background:var(--coal);text-decoration:none;border-radius:6px;font-weight:750;line-height:1.12;font-size:clamp(13px,3.4cqw,18px)}
-.contact svg,.broadcast svg,#case .dev-status svg{width:1.24em;height:1.24em}
+.contact a,.broadcast button,.broadcast .dev-status{display:flex;flex:1;justify-content:center;align-items:center;gap:.46em;min-height:44px;padding:.78em .2em;color:var(--paper);background:var(--coal);text-decoration:none;border-radius:6px;font-weight:750;line-height:1.12;font-size:clamp(13px,3.4cqw,18px)}
+.contact svg,.broadcast svg svg{width:1.24em;height:1.24em}
 .contact a+a{color:var(--coal);background:transparent;border:1.5px solid}
 .contact{display:grid;grid-template-columns:.8fr 1fr 1.14fr;gap:1.9cqw}
 .contact a{gap:.35em;font-size:clamp(12px,3.4cqw,18px);min-width:0}
@@ -31,16 +31,7 @@
 .runtime{right:3cqw;font:700 clamp(12px,3.1cqw,17px)/1.2 ui-monospace,monospace}
 .broadcast{padding-top:2.5cqw}
 .broadcast button{background:#fff6e8;color:#171618}
-.broadcast .dev-status,#case .dev-status{background:#ff693a;color:#100f13}
-#case .dev-status{display:inline-flex;flex:none;padding:.85em 1.25em;font-size:clamp(14px,1.23vw,21px);border-radius:2px}
-#case[data-slug="port-09"] .billboard{background:none;min-height:0;height:auto;aspect-ratio:auto;padding:1.2vw 0 2.1vw;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em;margin:0}
-#case[data-slug="port-09"] :is(.bill-art,#deck,.read-more){display:none}
-#case[data-slug="port-09"] :is(.project-title,.study-actions){width:auto;height:auto;margin:0}
-#case[data-slug="port-09"] #case-name{color:var(--coal);text-shadow:none;letter-spacing:-.085em;font-size:clamp(38px,7.8cqw,132px)}
-#case[data-slug="port-09"] #films figure{width:100%;background:#08090b}
-#case[data-slug="port-09"] #films video{aspect-ratio:16/7;max-height:67dvh}
-#case[data-slug="port-09"] figcaption{background:var(--paper);padding-top:.9em;margin:0}
-#case[data-slug="port-09"] #expand{aspect-ratio:16/9}
+.broadcast .dev-status{background:#ff693a;color:#100f13}
 @media(hover:hover){
  .contact a:hover,.broadcast button:hover{background:#153deb;color:white}
  .preview:hover video{scale:1.05}
@@ -52,10 +43,6 @@
  .portrait-row img{width:27%}
  .portrait-row h2{font-size:8.6cqw}
  .portrait-row span{font-size:.93em}
- #case[data-slug="port-09"] .billboard{gap:8px;padding:2vw 0 5vw}
- #case[data-slug="port-09"] #case-name{font-size:12cqw}
- #case[data-slug="port-09"] .dev-status{font-size:clamp(12px,3.6vw,14px);padding-inline:.8em}
- #case[data-slug="port-09"] #films figcaption{font-size:14px}
 }
 @media(max-height:570px) and (orientation:landscape){
  #desk:is([data-channel=phone],[data-channel=tv]) #files{max-height:calc(100dvh - 163px)}

@@ -1,6 +1,8 @@
 // Stills from the game’s 4K camera set. Only the preview loads on the TV shelf.
 window.TV_PROJECTS=[{
- slug:'port-09',title:'Port 09',year:'2026',service:'Game design & development',
+ slug:'port-09',
+    sketch: 'illustrations/port-09.svg',
+    title:'Port 09',titleLines:['PORT 09'],year:'2026',service:'Game design & development',
  deck:'From the terminal floor to the landing pad on Verdant.',
  statement:['Where do','you go','between','flights?'],
  intro:'I built Port 09 around the time you spend waiting for a flight. Walk the terminal, talk to the crew or follow a courier through the freight channel.',

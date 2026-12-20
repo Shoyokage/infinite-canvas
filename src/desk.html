@@ -45,14 +45,26 @@
   </template>
 </aside>
 <button id="restore" class="paper" hidden>@icon(folder-open) Selected work</button>
-<section id="case" aria-labelledby="case-name" hidden>
+<section id="case" tabindex="-1" aria-labelledby="case-name" hidden>
  <div class="study">
-  <div class="scope"><span id="edition"></span><span id="service"></span><span id="year"></span></div>
+  <section class="gallery" aria-label="Project gallery">
+    <button class="display" id="expand" aria-label="View artwork full screen">
+      <span>@icon(arrows-maximize)</span>
+    </button>
+    <div class="strip">
+      <div class="legend" aria-live="polite" aria-atomic="true"><span class="count"></span><strong></strong></div>
+      <button id="frames" aria-label="Show thumbnails" title="Show thumbnails" aria-expanded="false" aria-controls="contact-sheet">@icon(layout-grid)</button>
+      <button class="previous" aria-label="Previous image">@icon(arrow-left)</button>
+      <button class="next" aria-label="Next image">@icon(arrow-right)</button>
+    </div>
+    <div id="contact-sheet" hidden class="thumbs" role="group" aria-label="Choose artwork"></div>
+  </section>
   <div class="billboard">
-    <div class="bill-art" aria-hidden="true"></div>
+    <div class="scope"><span id="edition"></span><span id="year"></span></div>
     <div class="project-title"><h1 id="case-name" tabindex="-1"></h1>
       <button id="mascot" hidden aria-label="Play the Silk animation" title="Play the Silk animation"><canvas width="896" height="896"></canvas></button>
     </div>
+    <p id="service"></p>
     <p id="credits" hidden></p>
     <p id="deck"></p>
     <div class="study-actions">
@@ -61,23 +73,21 @@
       <span class="dev-status" hidden>@icon(device-gamepad-2) In development</span>
       <button class="read-more"><span>How it works</span> @icon(arrow-down)</button>
     </div>
+    <button class="room-vignette" id="case-room" type="button">
+      <span>Back to room</span>
+      <svg class="thread" viewBox="0 0 310 167" aria-hidden="true"><path d="M3 84C29 79 53 81 65 92C80 107 72 127 61 121C42 111 81 76 121 91C140 98 143 110 175 113"/></svg>
+      <img src="illustrations/room.webp" width="1040" height="834" alt="" loading="lazy">
+    </button>
   </div>
   <section id="films" hidden aria-label="Project films" tabindex="-1"></section>
   <section class="overview">
-    <h2 id="statement" tabindex="-1"></h2>
+    <div class="note-intro">
+      <img class="sketch" width="200" height="185" alt="" hidden>
+      <h2 id="statement" tabindex="-1"></h2>
+    </div>
     <div class="written"><p id="intro"></p><p id="story"></p><a id="reference-credit" hidden href="https://dribbble.com/shots/20997910-Conceptual-editorial-spot-illustration-Credit-card-debts" target="_blank" rel="noopener noreferrer">Credit card debts by Elly Walton ↗</a></div>
   </section>
-  <section class="gallery" aria-label="Project gallery">
-    <button class="display" id="expand" aria-label="View artwork full screen">
-      <span>@icon(arrows-maximize)</span>
-    </button>
-    <div class="strip">
-      <div class="legend" aria-live="polite" aria-atomic="true"><span class="count"></span><strong></strong></div>
-      <button class="previous" aria-label="Previous image">@icon(arrow-left)</button>
-      <button class="next" aria-label="Next image">@icon(arrow-right)</button>
-    </div>
-    <div class="thumbs" role="group" aria-label="Choose artwork"></div>
-  </section>
+
  </div>
  <section id="spreads" hidden aria-label="Brand applications"></section>
  <section id="breakdown" hidden aria-label="How it works" tabindex="-1"></section>

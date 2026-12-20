@@ -1,11 +1,12 @@
 // Desk order follows this list. Duplicate an entry to add another project.
 // Give it a unique lowercase slug, place its art in media/ and list the cover first.
-// The optional heading is a custom SVG. With no heading, the title renders as text.
+// Optional titleLines use the room lettering. A custom heading SVG or plain title also works.
 window.DESK_PROJECTS = [
   {
     slug: 'butterfly-effect',
+    sketch: 'illustrations/butterfly-effect.svg',
     title: 'Butterfly Effect',
-    heading: 'butterfly-title.svg',
+    titleLines: ['BUTTERFLY', 'EFFECT'],
     client: 'Butterfly Effect',
     service: 'Brand design',
     year: '2024',
@@ -13,7 +14,6 @@ window.DESK_PROJECTS = [
     statement: ['How far can', 'two wings', 'travel?'],
     intro: 'Picture opening a fridge. Before you read a single word, there’s a flash of colour on a black can. That split second is where Butterfly Effect starts.',
     story: 'We broke the wings into little steps of pink, green and blue. Look closely and you can see the edges skip, as if the butterfly moved while we were drawing it.',
-    detailCrop: true,
     spreads: [
       {
         title: 'Pocket to port.',
@@ -47,11 +47,12 @@ window.DESK_PROJECTS = [
   },
   {
     slug: 'silk',
+    sketch: 'illustrations/silk.svg',
     title: 'Silk',
     service: 'Product design & development',
     shortService: 'Product design',
     year: 'In progress',
-    heading: 'silk-title.svg',
+    titleLines: ['SILK'],
     board: 'silk/board.html',
     deck: 'Visual research for designers on Mac.',
     statement: ['A brief.', 'A board.', 'A shortlist.'],

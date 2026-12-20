@@ -16,6 +16,8 @@ node test/verify.mjs https://shoyokage.github.io/infinite-canvas/
 
 ## Where to look
 
+Each case study opens on the artwork or trailer. Swipe or use the arrows to browse, tap an image to enlarge it, or use the grid button to see thumbnails. The miniature **Back to room** illustration returns directly to the 3D room. The header arrow returns to the current project collection.
+
 | Route | Experience |
 | --- | --- |
 | `#room` | Orbit, zoom, select figures, switch between the room and the five downloadable prints |
@@ -47,6 +49,7 @@ npm test
 The browser test starts its own local server beneath a repository path. It checks the WebGL canvas, music, navigation, image viewer, clips, credits, Silk details and direct links at desktop and mobile sizes. For a two-thumb test using mobile Chrome emulation, run `BASE=https://shoyokage.github.io/infinite-canvas/ node test/gamepad.cjs` after deployment. It checks the joystick, simultaneous touches, pause and exit at three phone sizes. The audio check renders each track in memory. For a WAV export run `EXPORT_AUDIO=../soundtrack node test/score.cjs` on macOS.
 
 * Edit the hero, room interface and music in `src/`. The build writes the HTML and bundles into `docs/`.
+* The miniature room and eight original sketches are in `docs/illustrations/`. Each project can set `sketch` to a relative SVG path and `titleLines` to an array of uppercase lines. Leave those fields out to use a plain title and notes.
 * Edit project records directly in `docs/projects.js`, `docs/renders.js` and `docs/television.js`. Keep filenames and relative paths case-correct. Keep the original media, fonts, licenses and scene assets in `docs/`. The build uses these as inputs.
 * After intentional changes, rebuild, inspect the changes, then refresh the integrity record with `node test/verify.mjs --record` and rerun `npm test`. Commit both the source and the updated site.
 * The downloaded Blender source scenes, intermediate frames, timestamped project folders and personal Silk library stay outside this repository. The room mesh is preserved as a compressed binary. The project galleries present selected renders at full pixel dimensions in WebP or PNG and unchanged MP4 exports.

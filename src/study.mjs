@@ -131,25 +131,21 @@ export function installStudy({detail,reduce,display,viewer}){
  function render(project){
    const {sections=[],images}=project
    $('deck').textContent=project.deck||''
-   $('statement').replaceChildren()
-   for(const line of project.statement||[project.title])add($('statement'),'span',line)
+   const sketch=detail.querySelector('.sketch')
+   sketch.hidden=!project.sketch
+   if(project.sketch)sketch.src=project.sketch
+   else sketch.removeAttribute('src')
+   $('statement').textContent=(project.statement||[project.title]).join(' ')
    detail.dataset.slug=project.slug
    detail.querySelector('.dev-status').hidden=project.slug!=='port-09'
-   const art=detail.querySelector('.bill-art')
-   art.replaceChildren()
-   if(project.board){
-     for(const i of [0,9,3,12,7,10]){
-       const print=add(art,'img')
-       print.src='silk/editorial/'+i+'.jpg'
-       print.alt=''
-     }
-   }else{
-     const image=add(art,'img')
-     image.src=images[project.heroFrame??0][0];image.alt=''
-   }
+   // The TV opens directly on its player. Other studies lead with the stills.
+   const leadFilm=project.slug==='port-09'
+   const gallery=detail.querySelector('.gallery')
+   const title=detail.querySelector('.billboard')
+   title.before(leadFilm?films:gallery)
+   title.after(leadFilm?gallery:films)
    $('reference-credit').hidden=!project.board
    detail.classList.toggle('has-demo',!!project.board)
-   detail.classList.toggle('is-render',!!images[0][3])
    detail.querySelector('.attribution')?.remove()
    if(project.attribution){
      const credit=add(detail.querySelector('.written'),'small',project.attribution)
@@ -162,8 +158,8 @@ export function installStudy({detail,reduce,display,viewer}){
    layoutFilms(project)
    layoutSpreads(project)
    notes.hidden=!sections.length
-   more.hidden=false
-   more.querySelector('span').textContent=project.slug==='port-09'?'Watch trailer':!films.hidden?(project.films.length===1?'Watch film':'Watch clips'):!notes.hidden?'How it works':project.spreads?'The story':'View stills'
+   more.hidden=leadFilm
+   more.querySelector('span').textContent=!films.hidden?(project.films.length===1?'Watch film':'Watch clips'):!notes.hidden?'How it works':'Project notes'
    action.hidden=!project.board
    action.dataset.url=project.board||''
    for(const [j,chapter] of sections.entries()){

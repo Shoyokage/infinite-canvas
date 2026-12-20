@@ -1,3 +1,4 @@
+import {setTitle} from './titles.mjs'
 import {installChannels} from './channels.mjs'
 import {installStudy} from './study.mjs'
 // One data record feeds the project shelf, its direct link, and the case study.
@@ -157,14 +158,8 @@ export function installDesk({select,adjust,canOpen,printRoutes}){
      })
    }
    const name=$('case-name')
-   name.textContent=p.title
-   if(p.heading){
-    const wordmark=new Image()
-    wordmark.alt=p.title
-    wordmark.onerror=()=>{name.textContent=p.title}
-    wordmark.src=p.heading
-    name.replaceChildren(wordmark)
-   }
+   setTitle(name,p)
+   setSheet(false)
    const link=detail.querySelector('.behance')
    link.hidden=!p.behance
    if(p.behance)link.href=p.behance
@@ -197,11 +192,11 @@ export function installDesk({select,adjust,canOpen,printRoutes}){
    $('all-projects').lastChild.textContent=shelf.card==='tv'?' Back to TV':' All projects'
    study.render(p)
    detail.scrollTo({top:0,behavior:'instant'})
-   display(0,true)
-   name.focus({preventScroll:true})
+   display(p.heroFrame??0,true)
+   detail.focus({preventScroll:true})
    document.title=p.title+' / Infinite Canvas'
    send(shelf.path+'/'+p.slug,switching?'switch':'open')
-   const cover=detail.querySelector('.billboard')
+   const cover=$('expand')
    if(from?.width&&cover.animate){
      const to=cover.getBoundingClientRect()
      const scale=Math.max(from.width/to.width,from.height/to.height)
@@ -230,12 +225,15 @@ export function installDesk({select,adjust,canOpen,printRoutes}){
    send(shelf.path,'close')
  }
  $('all-projects').onclick=close
+ $('case-room').onclick=()=>{
+   navigate('',true)
+   document.querySelector('nav [data-id="0"]').focus({preventScroll:true})
+ }
  function display(n,instant=false){
    const p=catalog[project],images=p.images
    slide=(n+images.length)%images.length
    const [url,caption,alt]=images[slide]
-   gallery.classList.toggle('cover-slide',!slide&&!!p.detailCrop)
-   gallery.classList.toggle('controls-slide',!!p.board&&slide===3)
+   $('expand').dataset.slide=slide
    for(const view of [gallery,viewer]){
      const frame=view.querySelector('.display')
      const img=frame.querySelector('img')||new Image()
@@ -246,10 +244,23 @@ export function installDesk({select,adjust,canOpen,printRoutes}){
      view.querySelector('.legend strong').textContent=caption
      view.querySelector('.previous').hidden=view.querySelector('.next').hidden=images.length<2
    }
-   thumbs.hidden=images.length<2
+   $('frames').hidden=images.length<2
    for(const [i,b] of [...thumbs.children].entries())b.setAttribute('aria-pressed',String(i===slide))
+   centerThumb()
+ }
+ function setSheet(open){
+   thumbs.hidden=!open
+   const toggle=$('frames')
+   toggle.setAttribute('aria-expanded',String(open))
+   toggle.title=open?'Hide thumbnails':'Show thumbnails'
+   toggle.setAttribute('aria-label',toggle.title)
+   if(open)centerThumb()
+ }
+ $('frames').onclick=()=>setSheet(thumbs.hidden)
+ function centerThumb(){
+   if(thumbs.hidden)return
    const thumb=thumbs.children[slide]
-   if(thumbs.scrollWidth>thumbs.clientWidth)thumbs.scrollLeft=thumb.offsetLeft-(thumbs.clientWidth-thumb.offsetWidth)/2
+   if(thumb&&thumbs.scrollWidth>thumbs.clientWidth)thumbs.scrollLeft=thumb.offsetLeft-(thumbs.clientWidth-thumb.offsetWidth)/2
  }
  let swipe=null,swiped=false
  for(const view of [gallery,viewer]){
