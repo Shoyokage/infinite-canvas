@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const docs=path.resolve(process.argv[2]||'docs')
 const prefix='/infinite-canvas/'
 const files=new Set(fs.readdirSync(docs,{recursive:true}))
-const mime={html:'text/html',js:'text/javascript',css:'text/css',mp4:'video/mp4',jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2'}
+const mime={html:'text/html',js:'text/javascript',css:'text/css',mp4:'video/mp4',vtt:'text/vtt',jpg:'image/jpeg',webp:'image/webp',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2'}
 const server=http.createServer((req,res)=>{
  const name=req.url.split('?')[0].slice(prefix.length)||'index.html'
  if(!req.url.startsWith(prefix)||!files.has(name))return res.writeHead(404).end()
@@ -159,6 +159,11 @@ async function check(width,autoplay){
   }
   assert.equal(stills,48);assert.equal(films,4)
   await click('[data-id="1"]')
+  assert.deepEqual(await el('#files [data-project]').evaluateAll(buttons=>buttons.map(b=>b.dataset.project)),
+    ['butterfly-effect','silk','hive-studio'])
+  await el('[data-project=hive-studio] img').evaluate(i=>i.decode())
+  assert(await el('#files').evaluate(d=>d.scrollHeight<=d.clientHeight+1))
+  await shot('desk')
   await click('[data-project="silk"]')
   await el('#expand img').evaluate(i=>i.decode())
   assert.equal(await el('#expand img').getAttribute('src'),'silk/editorial/0.jpg')
@@ -175,7 +180,55 @@ async function check(width,autoplay){
   await click('#exit-board')
   await el('#next-project').scrollIntoViewIfNeeded()
   await click('#next-project')
+  await p.waitForURL(url+'#room/desk/hive-studio')
+  await checkIllustrations('hive-studio')
+  await el('#expand img').evaluate(i=>i.decode())
+  assert.equal(await el('#edition').innerText(),'PROJECT 03 / 03')
+  assert(await el('#case-name svg').isVisible())
+  assert(await el('#mascot').isHidden() && await el('.open-board').isHidden())
+  assert.equal(await el('.thumbs button').count(),7)
+  await shot('hive-studio')
+  await click('#frames')
+  for(const thumb of await el('.thumbs button').all()){
+   await thumb.click()
+   await el('#expand img').evaluate(img=>img.decode())
+  }
+  await click('#frames')
+  await click('#expand')
+  await el('#viewer img').evaluate(img=>img.decode())
+  await click('.close-art')
+  assert(!requests.some(u=>u.includes('/hive/intro.mp4')))
+  const tour=el('#films video')
+  await click('.read-more')
+  await tour.evaluate(v=>v.play())
+  await p.waitForFunction(()=>window.master.gain.value<.01)
+  assert(await tour.evaluate(v=>v.videoWidth===1600 && Math.abs(v.duration-30)<0.05))
+  await tour.evaluate(async v=>{
+    const track=v.querySelector('track')
+    if(track.readyState!==2)await new Promise((resolve,reject)=>{
+      track.onload=resolve
+      track.onerror=()=>reject(Error('Cannot load intro captions'))
+      track.track.mode='hidden'
+    })
+  })
+  assert(await tour.evaluate(v=>v.textTracks[0].cues.length>=8))
+  await shot('hive-wheel')
+  const chapter=el('.chapter-dial [title="App wheel"]')
+  if(width<500)await chapter.tap()
+  else await chapter.click()
+  await el('.chapter-dial [title="App wheel"][aria-current=true]').waitFor()
+  assert(await tour.evaluate(v=>v.currentTime>=9.45 && v.currentTime<16))
+  await click('.dial-centre')
+  await p.waitForFunction(()=>window.master.gain.value>.45)
+  await click('#back')
+  await el('[data-project=hive-studio]').click()
+  await p.waitForURL(url+'#room/desk/hive-studio')
+  await p.reload()
+  await el('#case[data-slug=hive-studio]').waitFor()
+  await checkIllustrations('hive-studio')
+  await click('#next-project')
   await p.waitForURL(url+'#room/desk/butterfly-effect')
+  assert.equal(await el('.chapter-dial').count(),0)
   await el('#credits').waitFor()
   await el('#expand img').evaluate(i=>i.decode())
   await checkIllustrations('butterfly-effect')

@@ -96,6 +96,20 @@
     <button id="next-project">Next project <strong></strong> @icon(arrow-right)</button>
  </div>
 </section>
+<template id="hive-chapters">
+  <div class="chapter-control">
+    <div class="chapter-dial" role="group" aria-label="Intro chapters">
+      <button data-start="0" title="The dial">@icon(device-desktop)</button>
+      <button data-start="5" title="Remap">@icon(keyboard)</button>
+      <button data-start="9.50" title="App wheel">@icon(apps)</button>
+      <button data-start="16" title="Shortcuts">@icon(command)</button>
+      <button data-start="20.50" title="Music">@icon(music)</button>
+      <button data-start="24.50" title="Finale">@icon(sparkles)</button>
+      <button class="dial-centre"><small></small><strong></strong><span></span></button>
+    </div>
+    <span>Pick a chapter on the dial</span>
+  </div>
+</template>
 <dialog id="viewer" aria-label="Full screen artwork">
   <div class="display"></div>
   <button class="close-art" aria-label="Close full screen">@icon(x)</button>

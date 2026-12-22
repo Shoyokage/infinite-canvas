@@ -94,5 +94,48 @@ window.DESK_PROJECTS = [
         comparison: 'Similar'
       }
     ]
+  },
+  {
+    slug: 'hive-studio',
+    sketch: 'illustrations/hive-studio.svg',
+    title: 'Hive Studio',
+    titleLines: ['HIVE', 'STUDIO'],
+    service: 'macOS app · Design & development',
+    shortService: 'Kreo Hive 65',
+    year: '2026',
+    deck: 'I turned the volume knob on my Kreo Hive 65 into an app switcher for Mac.',
+    statement: ['One knob.', 'Two jobs.'],
+    intro: 'I wanted to switch apps without taking my hand off the keyboard. The Hive already had a knob under my fingers. Could I give it a second job and still turn down the music?',
+    story: 'I built Hive Studio in Swift. One press mutes the sound. Two quick presses bring up a wheel of favourite apps. Turn to pick one and press to open it. Leave it alone for four seconds and the knob goes back to volume.',
+    cover: 'media/hive/cover.webp',
+    images: [
+      ['media/hive/sofa.webp', 'Hive Studio for Mac', 'A man on a leather sofa holds an oversized backlit keyboard connected to a Mac.'],
+      ['media/hive/wheel.webp', 'The app wheel', 'The Mac app shows six shortcuts arranged around the dial, with Notes selected.'],
+      ['media/hive/dial.webp', 'Turn. Press. Launch.', 'A giant app wheel sits beside the keyboard player on the sofa.'],
+      ['media/hive/mapped.webp', 'Remapping Page Up', 'The key map previews a change from Page Up to Home before it is saved to the keyboard.'],
+      ['media/hive/keys.webp', 'Light your shortcuts', 'Two glowing keycaps, Command and Z, flank the seated keyboard player.'],
+      ['media/hive/scenes.webp', 'Figma shortcuts', 'A keyboard diagram groups Figma tools by colour, with separate lighting rules for each app.'],
+      ['media/hive/playing.webp', 'Music in colour', 'The keyboard lights up in blue, green and purple in the Music effect preview.']
+    ],
+    films: [
+      ['hive/intro', 'Hive Studio for Mac', '30 seconds · Original score', {
+        audio: true, poster: 'media/hive/poster.webp', captions: 'media/hive/intro.vtt',
+        chapters: 'hive-chapters', action: 'Play 30s intro'
+      }]
+    ],
+    sections: [
+      {
+        heading: 'A map of my shortcuts',
+        text: 'In Figma, I light up F for Frame and V for Move in mint. The drawing tools glow pink. When I switch to Photoshop, the same keys take on a different set of colours.',
+        note: 'Hive Studio sends the colours over USB. My key assignments stay exactly where I put them.',
+        image: 5
+      },
+      {
+        heading: 'A second chance for Page Up',
+        text: 'Where would you put Home on a compact keyboard? I mapped the layout key by key so I could point to Page Up and see the new assignment right below the original label.',
+        note: 'The app backs up the previous layout on my Mac and reads the changes back from the keyboard to check they stuck.',
+        image: 3
+      }
+    ]
   }
 ]

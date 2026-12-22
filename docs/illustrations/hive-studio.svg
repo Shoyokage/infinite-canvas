@@ -1,0 +1,42 @@
+<svg viewBox="-10 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+   <circle cx="2" cy="2" r=".95" fill="#211b1c"/>
+  </pattern>
+  <path id="case" d="M8 74L146 57Q151 56 153 61L177 117V131L39 151Q32 152 29 147L5 94V79Q5 75 8 74Z"/>
+  <g id="key">
+   <path d="M1 2H12V13H1Z" fill="#211b1c"/>
+   <rect width="11" height="10" rx="1.8" stroke-width="1.6"/>
+  </g>
+  <g id="row">
+   <use href="#key"/><use href="#key" x="14"/><use href="#key" x="28"/>
+   <use href="#key" x="42"/><use href="#key" x="56"/><use href="#key" x="70"/>
+   <use href="#key" x="84"/>
+  </g>
+ </defs>
+ <g stroke="#211b1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M53 73C27 66 29 29 56 36S75 68 57 52S78 10 119 22" stroke="#fff5df" stroke-width="9"/>
+  <path d="M53 73C27 66 29 29 56 36S75 68 57 52S78 10 119 22" stroke="#173eec"/>
+  <use href="#case" stroke="#fff5df" stroke-width="11"/>
+  <use href="#case" fill="#173eec"/>
+  <use href="#case" fill="url(#dots)"/>
+  <path d="M5 79L32 135Q33 138 39 137L177 117M34 138L34 148"/>
+  <g transform="matrix(1 -.13 .39 .92 13 79)" fill="#fff5df">
+   <use href="#row"/><use href="#key" fill="#ff3c18"/>
+   <use href="#row" x="4" y="15"/>
+   <use href="#row" x="8" y="30"/>
+   <use href="#key" y="45"/><use href="#key" x="14" y="45"/>
+   <rect x="28" y="45" width="53" height="11" rx="2" stroke-width="2"/>
+   <use href="#key" x="84" y="45"/><use href="#key" x="98" y="45" fill="#ff3c18"/>
+   <use href="#key" x="112" y="45"/><use href="#key" x="112" y="30"/>
+  </g>
+  <g transform="rotate(-7 133 66)">
+   <path d="M107 50V76A26 18 0 0 0 159 76V50A26 18 0 0 0 107 50Z" stroke="#fff5df" stroke-width="10"/>
+   <path d="M107 50V76A26 18 0 0 0 159 76V50Z" fill="#ff3c18"/>
+   <path d="M113 63V82M120 67V86M128 69V89M136 69V89M144 67V87M152 63V82" stroke-width="2"/>
+   <ellipse cx="133" cy="50" rx="26" ry="18" fill="#ff3c18"/>
+   <path d="M126 48L119 39" stroke="#fff5df" stroke-width="5"/>
+  </g>
+  <path d="M87 37Q91 24 108 19L101 15M108 19L103 27M45 162L117 151M129 149L149 146" stroke="#ff3c18" stroke-width="3.5"/>
+ </g>
+</svg>

@@ -22,6 +22,10 @@ const payload=JSON.parse(read('src/scene.json'))
 if(!hosted){
  payload.geometry=readFileSync(assets+'/scene/mesh.bin').toString('base64')
  payload.art=Array.from({length:8},(_,i)=>readFileSync(assets+'/scene/'+i+'.jpg').toString('base64'))
+ // A file:// document cannot fetch a separate subtitle track in Chrome.
+ const projects=read(assets+'/projects.js').replace(/(['"])(media\/[\w/-]+\.vtt)\1/g,(_,quote,file)=>
+   quote+'data:text/vtt;base64,'+readFileSync(assets+'/'+file).toString('base64')+quote)
+ writeFileSync(dir+'/projects.js',projects)
 }
 buildBoard(dir,assets)
 const mark=read(assets+'/mark.svg').trim()

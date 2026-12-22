@@ -382,3 +382,53 @@ body.reading #back{background:var(--coal);color:var(--paper);border-color:var(--
 #breakdown button:not(.try-out) img{aspect-ratio:1728/430;object-fit:contain}
 #breakdown .try-out img{aspect-ratio:1440/940;object-fit:contain}
 #breakdown .comparison img{aspect-ratio:4/3;object-fit:contain}
+
+/* Keep all three Desk covers in sight above the room controls. */
+#desk[data-channel=desk] #files > button{padding-block:min(3cqw,1.4dvh)}
+#desk[data-channel=desk] .cover{aspect-ratio:1.48;max-height:15dvh}
+@media(max-width:739px),(orientation:portrait){
+ #desk[data-channel=desk] .cover{max-height:10dvh}
+}
+@media(max-height:570px) and (orientation:landscape){
+ #desk[data-channel=desk] .cover{max-height:calc((100dvh - 217px)/3)}
+}
+
+/* The intro borrows the six positions of the Mac app's dial. */
+#case[data-slug=hive-studio] #case-name{max-width:310px}
+#case[data-slug=hive-studio] #expand{background:#101014}
+#case[data-slug=hive-studio] #breakdown button img{aspect-ratio:auto}
+#case[data-slug=hive-studio] #films{
+ grid-template-columns:minmax(0,2.65fr) minmax(238px,1fr);gap:var(--spacing);
+ align-items:center;border-top:var(--rule);padding-top:var(--spacing)
+}
+#case[data-slug=hive-studio] #films video{aspect-ratio:16/9}
+.chapter-control{display:grid;justify-items:center;gap:18px;font-weight:700;font-size:clamp(14px,1.2vw,20px)}
+.chapter-dial{
+ position:relative;width:min(100%,340px);aspect-ratio:1;border-radius:50%;container-type:inline-size;overflow:hidden;
+ background:#101013;border:4px solid #101013;box-shadow:0 0 0 1px #807f8c
+}
+.chapter-dial button[data-start]{
+ position:absolute;inset:0 22.5% 70%;color:#f7f6ff;rotate:calc(var(--i)*60deg);transform-origin:50% 50cqw;
+ clip-path:polygon(0 0,100% 0,69.4% 100%,30.6% 100%);background:linear-gradient(#40414c,#191920)
+}
+.chapter-dial [data-start] svg{position:absolute;top:8cqw;width:10cqw;height:10cqw;rotate:calc(var(--i)*-60deg)}
+.chapter-dial button[aria-current=true]{background:linear-gradient(#b597ff,#7644d3)}
+.chapter-dial [data-start]:not([aria-current=true]):is(:hover,:focus-visible){background:linear-gradient(#655b8a,#372e58)}
+#case .chapter-dial [data-start]:focus-visible svg{outline:2px solid;border-radius:3px;outline-offset:3px}
+.chapter-dial .dial-centre{
+ position:absolute;inset:25%;border-radius:50%;border:4px solid #101013;background:#19191d;
+ box-shadow:inset 0 0 0 2px #69f0d6;color:white;display:flex;flex-direction:column;
+ gap:1.7cqw;font-size:6cqw;line-height:1.1;letter-spacing:-.04em
+}
+.dial-centre small,.dial-centre span{font-size:max(12px,4.1cqw);font-weight:650;letter-spacing:0;color:#d8ccff}
+.dial-centre:hover span{color:#69f0d6}
+@media(max-width:900px){
+ #case[data-slug=hive-studio] #films{grid-template-columns:1fr;gap:26px}
+ #case[data-slug=hive-studio] .project-title{max-width:235px}
+ .chapter-dial{width:min(72vw,290px)}
+}
+@media(max-width:580px){
+ #case[data-slug=hive-studio] #films figcaption{align-items:start;flex-direction:column}
+ #case[data-slug=hive-studio] .project-title{max-width:53vw}
+ #case[data-slug=hive-studio]:not(.has-demo) .room-vignette{margin-top:4px}
+}

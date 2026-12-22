@@ -48,7 +48,11 @@ for(const p of projects){
    if(thumb)required(thumb)
    assert(caption&&alt)
  }
- for(const [file] of p.films||[])required('media/'+file+'.mp4')
+ for(const [file,,,options] of p.films||[]){
+   required('media/'+file+'.mp4')
+   if(options?.poster)required(options.poster)
+   if(options?.captions)required(options.captions)
+ }
  for(const section of p.sections||[])if(section.video)required(section.video)
 }
 const inventory='test/release-sha256.json'

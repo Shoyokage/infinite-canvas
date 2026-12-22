@@ -16,16 +16,66 @@ export function installStudy({detail,reduce,display,viewer}){
    const active=[...films.querySelectorAll('video')].some(v=>!v.paused&&!v.muted&&v.volume>0&&v.dataset.audio)
    if(parent!==window)parent.postMessage({type:'film-sound',active},location.protocol==='file:'?'*':location.origin)
  }
+ function installChapters(clip,template){
+   const control=$(template).content.firstElementChild.cloneNode(true)
+   const dial=control.querySelector('.chapter-dial')
+   const buttons=[...dial.querySelectorAll('[data-start]')]
+   const centre=dial.querySelector('.dial-centre')
+   let active=-1
+   const sync=()=>{
+     let i=0
+     while(i+1<buttons.length&&clip.currentTime>=Number(buttons[i+1].dataset.start))i++
+     if(i!==active){
+       active=i
+       buttons.forEach((button,j)=>button.setAttribute('aria-current',String(i===j)))
+       centre.querySelector('small').textContent=(i+1)+' / '+buttons.length
+       centre.querySelector('strong').textContent=buttons[i].title
+     }
+     const label=centre.querySelector('span')
+     const action=clip.ended?'Replay':clip.paused?'Play':'Pause'
+     if(label.textContent!==action)label.textContent=action
+   }
+   const play=()=>clip.play().catch(sync)
+   for(const [i,button] of buttons.entries()){
+     button.style.setProperty('--i',i)
+     button.setAttribute('aria-label','Play chapter '+(i+1)+', '+button.title)
+     button.onclick=()=>{
+       clip.currentTime=Number(button.dataset.start)
+       play()
+     }
+   }
+   centre.onclick=()=>clip.paused?play():clip.pause()
+   dial.onkeydown=e=>{
+     if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return
+     e.preventDefault()
+     const direction=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1
+     const current=e.target===centre?dial.querySelector('[aria-current=true]'):e.target
+     buttons[(buttons.indexOf(current)+direction+buttons.length)%buttons.length].focus({preventScroll:true})
+   }
+   for(const event of ['timeupdate','play','pause','ended','seeked'])clip.addEventListener(event,sync)
+   sync()
+   films.append(control)
+ }
  function layoutFilms(project){
    films.hidden=!project.films?.length
    if(films.hidden)return
-   for(const [file,title,note] of project.films){
+   for(const [file,title,note,options={}] of project.films){
      const figure=add(films,'figure')
      const clip=add(figure,'video')
      clip.controls=true
      clip.playsInline=true
-     clip.preload='metadata'
+     clip.preload=options.poster?'none':'metadata'
      clip.setAttribute('aria-label',title)
+     if(options.audio)clip.dataset.audio='true'
+     if(options.poster)clip.poster=options.poster
+     if(options.captions){
+       const track=add(clip,'track')
+       track.kind='captions'
+       track.label='English'
+       track.srclang='en'
+       track.src=options.captions
+     }
+     if(options.chapters)installChapters(clip,options.chapters)
      if(file==='port-09'){
        clip.dataset.audio='true'
        clip.poster='media/port-01-Harbour.webp'
@@ -143,7 +193,9 @@ export function installStudy({detail,reduce,display,viewer}){
    const gallery=detail.querySelector('.gallery')
    const title=detail.querySelector('.billboard')
    title.before(leadFilm?films:gallery)
-   title.after(leadFilm?gallery:films)
+   const filmOptions=project.films?.[0]?.[3]
+   if(filmOptions?.chapters)detail.querySelector('.overview').after(films)
+   else title.after(leadFilm?gallery:films)
    $('reference-credit').hidden=!project.board
    detail.classList.toggle('has-demo',!!project.board)
    detail.querySelector('.attribution')?.remove()
@@ -159,7 +211,8 @@ export function installStudy({detail,reduce,display,viewer}){
    layoutSpreads(project)
    notes.hidden=!sections.length
    more.hidden=leadFilm
-   more.querySelector('span').textContent=!films.hidden?(project.films.length===1?'Watch film':'Watch clips'):!notes.hidden?'How it works':'Project notes'
+   const filmAction=filmOptions?.action||(project.films?.length===1?'Watch film':'Watch clips')
+   more.querySelector('span').textContent=!films.hidden?filmAction:!notes.hidden?'How it works':'Project notes'
    action.hidden=!project.board
    action.dataset.url=project.board||''
    for(const [j,chapter] of sections.entries()){
